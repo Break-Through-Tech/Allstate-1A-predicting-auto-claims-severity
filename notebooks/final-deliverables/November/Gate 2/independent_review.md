@@ -75,3 +75,9 @@ These items can be fixed by extending the evaluation notebook's output step. Tha
 - [ ] Gate 2 blocked
 
 **Notes:** The final metrics are verified with no metric, alignment, or reproducibility discrepancy. Gate 2 approval is pending the team's resolution of the artifact discrepancies above and approval of the November Gate 1 frozen plan (Issue #57).
+
+## Follow-up (2026-11-30)
+
+- The artifact discrepancies above were addressed on branch `jonathan` in commit `6504eed`. The notebook is now `final_evaluation.ipynb`, the outputs are in `final_evaluation_results/`, and all planned outputs and columns are present. Predictions and metrics match `ffdcb78` exactly.
+- The verification script now reads the new file names. It also checks all seven frozen hashes, the signed-error convention, the per-row constant predictions, and the segment MAEs of both constants. Ragib Nehal ran it against `6504eed`, and all 36 checks passed (maximum prediction difference `1.82e-12`).
+- **Pending:** Ella Zou re-verifies `6504eed`, and the Gate 2 decision above is updated. The decision boxes are unchanged until then.

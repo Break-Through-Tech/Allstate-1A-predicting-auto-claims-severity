@@ -7,6 +7,9 @@ from a committed project artifact; the source is listed under each slide.
 November Gate 2 protected-test evaluation on 2026-11-16 (branch `jonathan`,
 commit `ffdcb78`). Ella Zou independently reproduced every test metric on
 2026-11-17 (`notebooks/final-deliverables/November/Gate 2/independent_review.md`).
+On 2026-11-30 the evaluation outputs were regenerated to match the frozen plan
+(commit `6504eed`), with identical predictions and metrics. The outputs are now in
+`notebooks/final-deliverables/November/Gate 2/final_evaluation_results/`.
 Test numbers on slides 9–11 are marked **(test)**. They come from the
 not-yet-merged `jonathan` branch, and formal Gate 2 approval is still pending.
 Re-check them against the merged Gate 2 artifacts before Gate 3 approval.
@@ -244,9 +247,9 @@ Owners follow the team outline; the team should confirm them in the Gate 3 revie
 - A teammate independently reproduced every test number from the saved model; the largest prediction difference was 1.8e-12.
 - This is our least-exposed estimate, but it is still an internal random split, not future-period performance.
 
-**Sources** (branch `jonathan`, commit `ffdcb78`; not yet merged)
-- `notebooks/final-deliverables/November/Gate 2/test_evaluation_outputs/final_test_model_comparison.csv`
-- `notebooks/final-deliverables/November/Gate 2/test_evaluation_outputs/final_test_evaluation_receipt.json`
+**Sources** (branch `jonathan`, commit `6504eed`; not yet merged)
+- `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/final_evaluation_summary.csv`
+- `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/final_evaluation_receipt.json`
 - `notebooks/final-deliverables/November/Gate 2/independent_review.md` (reproduction)
 
 ---
@@ -260,14 +263,14 @@ CatBoost MAE by segment:
 
 | Segment | Validation claims | Validation MAE | **Test claims** | **Test MAE** | Test mean actual loss | Test mean prediction |
 |---|---:|---:|---:|---:|---:|---:|
-| Below p90 | 25,422 | 868.05 | 25,424 | **870.38** | 2,298.87 | 2,311.25 |
-| p90 to p99 | 2,547 | 2,976.91 | 2,559 | **2,982.06** | 8,715.07 | 6,082.92 |
-| p99 and above | 279 | 8,779.90 | 265 | **9,386.40** | 18,769.69 | 9,449.18 |
+| Ordinary loss (below p90) | 25,422 | 868.05 | 25,424 | **870.38** | 2,298.87 | 2,311.25 |
+| High loss (p90 to p99) | 2,547 | 2,976.91 | 2,559 | **2,982.06** | 8,715.07 | 6,082.92 |
+| Highest loss (p99 and above) | 279 | 8,779.90 | 265 | **9,386.40** | 18,769.69 | 9,449.18 |
 
 - Key message: on test, error on the largest claims is about **11× the error on ordinary claims** (9,386 vs 870).
 - **New test finding:** for the p99+ claims, the model predicts on average about half the actual loss (9,449 vs 18,770). It systematically under-predicts very large claims. For ordinary claims, the average prediction is close to the average actual loss (2,311 vs 2,299).
 - Ordinary and mid-range segments are almost identical across validation and test. The p99+ segment is noisier (8,780 → 9,386) because it has under 300 claims in each partition.
-- For context, the mean-constant baseline's MAE on validation was 15,170 for p99+ claims and 1,447 for ordinary claims. The test tail file has no baseline segment MAEs, so don't put a test baseline next to these.
+- For context, the mean-constant baseline's test MAE is 15,731 for p99+ claims and 1,446 for ordinary claims (validation: 15,170 and 1,447).
 
 **Visual:** grouped bar chart by segment with validation and test MAE side by side, and claim counts under each group. Optionally add a second small chart of mean actual vs mean predicted loss by segment, to show the tail under-prediction.
 
@@ -277,7 +280,7 @@ CatBoost MAE by segment:
 - Validation:
   - `notebooks/liam-stapley/model_experiment_outputs/final_catboost_tail_diagnostics.csv`
   - `notebooks/ragib-nehal/oct-notebooks/feature-experiments-review/outputs/error_diagnostics.csv` (mean-constant rows)
-- Test (branch `jonathan`, commit `ffdcb78`): `notebooks/final-deliverables/November/Gate 2/test_evaluation_outputs/final_test_tail_diagnostics.csv`
+- Test (branch `jonathan`, commit `6504eed`): `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/final_tail_diagnostics.csv` (test mean prediction = mean actual loss + `mean_signed_error`)
 
 ---
 
