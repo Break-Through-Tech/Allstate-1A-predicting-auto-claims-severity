@@ -1,10 +1,26 @@
 # Issue #8: Schema and Integrity
 
-**Status:** Ready for verification
+**Status:** Closed without a recorded review (issue closed 2026-09-28)
 
 **Owner(s):** Gate 1 team
 
-**Reviewer:** Pending
+**Reviewer:** Not recorded
+
+## Status audit (Issue #61, 2026-11-30)
+
+Issue #8 was closed on 2026-09-28. The non-author verification requested on
+[2026-09-24](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/8#issuecomment-5805328670) was not recorded, and the
+fields below that say "Pending" were never completed. Related evidence:
+
+- Liam Stapley approved [PR #24](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/pull/24) (Mia Chavez's schema and
+  integrity work) on 2026-09-19, before the notebook and this report were
+  revised in response to the coach's
+  [2026-09-23 feedback](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/8#issuecomment-5797826551).
+- The frozen September workflow run `G3-20260929T042604Z-5ece32b7` reproduced
+  `profile.csv`, `validation_results.csv` and `anomaly_register.csv` byte for
+  byte ([`reproducibility_checks.csv`](../../../../notebooks/final-deliverables/September/Gate%203/reproducibility-and-october-readiness/reproducibility_checks.csv)).
+  Ragib Nehal independently reviewed that run on
+  [2026-10-06](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/14#issuecomment-6010718801).
 
 ## Scope
 

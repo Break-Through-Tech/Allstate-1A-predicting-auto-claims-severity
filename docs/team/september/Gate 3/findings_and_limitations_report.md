@@ -16,7 +16,7 @@ independent reviewer.
 ## Final artifacts
 
 - The executable synthesis notebook is
-  [`ragib_nehal_task_13.ipynb`](../../../../notebooks/ragib-nehal/ragib_nehal_task_13.ipynb).
+  [`ragib_nehal_task_13.ipynb`](../../../../notebooks/ragib-nehal/sep-notebooks/ragib_nehal_task_13.ipynb).
 - The canonical register remains
   [`findings_register.csv`](../../../../notebooks/final-deliverables/September/Gate%202/findings_register.csv).
 - The Gate 3 evidence bundle is in

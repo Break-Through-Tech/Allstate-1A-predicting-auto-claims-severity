@@ -94,7 +94,7 @@ The split is redrawn only if:
 1. an integrity check fails, or
 2. a documented source or eligibility change occurs.
 
-**Proposed thresholds (pending review):** if the train and validation `loss`
+**Approved thresholds (PR #49 review, 2026-10-17):** if the train and validation `loss`
 mean or median differ by more than 2%, or their p99 differs by more than 5%,
 record an anomaly and bring it to the team for a decision.
 
@@ -121,7 +121,7 @@ valid = df[df["partition"] == "validation"]
 
 ## Stopping rule
 
-**Proposed values (pending review):** after the first model comparison, run at
+**Approved values (PR #49 review, 2026-10-17):** after the first model comparison, run at
 most 3 validation-guided iterations (Gate 3 requires at least 1). Stop earlier
 if an iteration improves validation MAE by less than 1% relative to the best
 previous result. Record every iteration's result and the stop decision.

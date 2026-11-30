@@ -3,12 +3,11 @@
 > **Superseded for current findings:** The canonical register has been expanded
 > to version 2.0.0 by Issue #21. Use the Gate 3
 > [`findings_and_limitations_report.md`](../Gate%203/findings_and_limitations_report.md)
-> and `notebooks/ragib-nehal/ragib_nehal_task_13.ipynb` for the current synthesis
-> and recalculation workflow. Independent recalculation by a named non-author is
-> still pending, so Issue #21 is ready for independent review rather than
-> complete.
+> and `notebooks/ragib-nehal/sep-notebooks/ragib_nehal_task_13.ipynb` for the current synthesis
+> and recalculation workflow. Liam Stapley independently reviewed Issue #21 on
+> 2026-10-04.
 
-**Status:** Documentation in progress; Gate 2 approval pending  
+**Status:** Approved (Liam Stapley, 2026-10-04); superseded by Issue #21 for current findings\
 **Owner:** Allstate 1A team  
 **Documentation coordinator:** Liam Stapley  
 **Findings register version:** 1.0.0
@@ -53,6 +52,22 @@ The initial register includes a finding on the long upper tail of the raw loss d
 Additional findings from categorical support patterns, continuous target correlations, bin-level target summaries, and predictor-predictor correlations will be added after the team reviews the corresponding final evidence.
 
 The findings register is an evidence log, not a feature-selection decision or a claim of causation.
+
+## Status audit (Issue #61, 2026-11-30)
+
+Issue #11 was closed on 2026-10-17. The method table and checklist below show
+the state on 2026-09-24. The approvals were later recorded in the Gate 2
+registers:
+
+- [`method_approvals.csv`](../../../../notebooks/final-deliverables/September/Gate%202/method_approvals.csv): all six methods are
+  approved. The data dictionary was approved by Ragib Nehal (2026-09-24), the
+  continuous-bin rule and correlation methods by Liam Stapley (2026-09-23), and
+  the target views, rare-level rule and findings-register format by Liam
+  Stapley (2026-10-04). Each row records the artifact's SHA-256.
+- [`independent_review_register.csv`](../../../../notebooks/final-deliverables/September/Gate%202/independent_review_register.csv),
+  row `#11`: findings register approved by Liam Stapley on 2026-10-04.
+- Ragib Nehal synchronized the approval records and refreshed the F-006
+  evidence hash on [2026-10-06](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/11#issuecomment-6011093914).
 
 ## Team Method Approvals
 

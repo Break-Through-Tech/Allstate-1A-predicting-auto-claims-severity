@@ -2,16 +2,21 @@
 
 ## Where work goes
 
-- Individual notebooks go in `notebooks/<your-name>/`.
-- Final notebooks and generated outputs go in `notebooks/final-deliverables/September/` under the appropriate gate.
-- Reports and review documentation go in `docs/team/september/` under the appropriate gate.
+| Content | Location |
+|---|---|
+| Individual working notebooks | `notebooks/<your-name>/` |
+| Final notebooks, generated outputs, and gate-level records (handoffs, decision records, independent reviews) | `notebooks/final-deliverables/<Month>/Gate N/` |
+| Issue reports | `docs/team/<month>/Gate N/` |
+| Milestone guides from the coach | `docs/coach/<month>-execution/` |
+
+`<Month>` is `September`, `October`, or `November` in `notebooks/final-deliverables/`. `<month>` is lowercase in `docs/team/` and `docs/coach/`. Each issue has one report in `docs/team/<month>/Gate N/`. The report links to its artifacts instead of copying them. When an independent review is saved as its own file next to the artifacts, the report links to it and summarizes the decision.
 
 ## Before marking an issue Done
 
 1. Complete the work described in the issue.
 2. Run the final notebook from a fresh kernel and check the outputs.
 3. Complete the issue checklist. Leave unfinished requirements unchecked.
-4. Add a short artifact report using the shared template.
+4. Add a short artifact report using the shared template in `docs/team/templates/`.
 5. Link the final notebook, generated evidence, and report in an issue comment.
 6. Record any anomalies, limitations, and handling decisions.
 7. Have another teammate review the work when independent verification is required.

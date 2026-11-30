@@ -18,7 +18,7 @@ The analysis uses the authoritative source dataset and follows the approved Sept
 
 | Artifact | Location |
 |---|---|
-| Continuous-analysis notebook | `notebooks/liam-stapley/continuous_analysis.ipynb` |
+| Continuous-analysis notebook | `notebooks/final-deliverables/September/Gate 2/continuous_analysis.ipynb` |
 | Generated analysis evidence | `notebooks/final-deliverables/September/Gate 2/continuous_analysis_evidence/` |
 | Data dictionary | `notebooks/final-deliverables/September/Gate 2/data_dictionary.csv` |
 | Analysis contract | `notebooks/final-deliverables/September/Gate 2/Plain_language_analysis_contract.md` |
