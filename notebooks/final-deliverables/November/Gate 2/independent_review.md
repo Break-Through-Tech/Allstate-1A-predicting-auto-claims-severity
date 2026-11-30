@@ -74,7 +74,7 @@ These items can be fixed by extending the evaluation notebook's output step. Tha
 - [x] Gate 2 approved
 - [ ] Gate 2 blocked
 
-**Notes:** The final metrics are verified with no metric, alignment, or reproducibility discrepancy. On 2026-11-17, approval was held until the artifact discrepancies above were resolved and the November Gate 1 frozen plan was approved (Issue #57). Both conditions are now met: the plan was merged to `main` in PR #67, and the discrepancies were resolved in `6504eed` and re-verified on 2026-11-30 (see **Reviewer re-verification** below). Gate 2 approved by Ella Zou on 2026-11-30.
+**Notes:** The final metrics are verified with no metric, alignment, or reproducibility discrepancy. On 2026-11-17, approval was held until the artifact discrepancies above were resolved and the November Gate 1 frozen plan was approved (Issue #57). The discrepancies were resolved in `6504eed` and re-verified on 2026-11-30 (see **Reviewer re-verification** below). The frozen plan was merged to `main` in PR #67, and the evaluation followed it. Formal Gate 1 approval is tracked separately in Issue #57 and was not yet recorded when Gate 2 was approved. Gate 2 approved by Ella Zou on 2026-11-30.
 
 ## Follow-up (2026-11-30)
 
