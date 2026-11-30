@@ -17,7 +17,7 @@ Issue #59 builds the full presentation draft and reviews it as a team: problem, 
 | Artifact | Location | Purpose |
 |---|---|---|
 | Presentation outline | `notebooks/final-deliverables/November/Gate 1/presentation_outline.md` | Story and initial slide owners (Issue #57, PR #67). |
-| Slide content draft | `docs/team/november/Gate 3/presentation_content.md` | Slide-by-slide text, numbers, and sources (PR #66; currently at `docs/team/november-execution/Gate 3/`). |
+| Slide content draft | `docs/team/november/Gate 3/presentation_content.md` | Slide-by-slide text, numbers, and sources (PR #66). |
 | Presentation deck | To complete (link to the Google Slides deck or an exported PDF in the repository) | The deck itself. |
 | Gate 2 results | `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/` | Source of every test number in the deck (Issue #58). |
 
