@@ -35,6 +35,9 @@ Issue #61 does not cover building the final-deliverables index or the artifact b
 - After PR #66 merges:
   - mark experiment E01 (Ridge) as run in `October/Gate 1/experiment_register.csv`;
   - record Ragib Nehal's 2026-11-16 approval on Issue #48 in the team-review table of `november_handoff.md`.
+- After PRs #67 and #68 merge and Gate 2 is approved:
+  - in `README.md` and `notebooks/final-deliverables/README.md`, remove the "awaiting review" notes and turn the November file names into links;
+  - in the five October notes from step 5, change "pending review" to the approval.
 
 ### 3. Issue-report status audit (done on this branch)
 
@@ -109,23 +112,31 @@ Every September and October issue except #47 and #48 is closed, but 13 reports s
 
   One figure could be confused with the test MAE: the 250-iteration top-75 validation MAE, 1,141.14. It appears only in the October feature-subset tables, and `presentation_content.md` already keeps the 250- and 500-iteration runs apart.
 
-### 6. README files
+### 6. README files (done on this branch)
 
-- `README.md` is still the unedited AI Studio template. Rewrite it with:
-  - the problem
-  - the team
+- `README.md` replaces the AI Studio template. It covers:
+  - the problem and the final results (test, validation, and CV)
   - the data and the split
-  - the method
-  - the final results (validation and test)
+  - the method by milestone, with the model comparison table
   - limitations
+  - the repository layout
   - setup
-  - a pointer to the final-deliverables index from Issue #62
-- Add short folder READMEs to `notebooks/final-deliverables/`, `docs/team/`, and `docs/coach/`, explaining what lives in each folder and how it is organized.
+  - the team, with each member's assigned issues
+  - acknowledgements
+
+  Every figure was checked against the Issue #45 report, the September report, and the PR #68 outputs. The README says the test evaluation is awaiting review in PR #68; it links files that exist on `main` and names unmerged files without links.
+- New folder READMEs explain what each folder holds and how it is organized:
+  - `notebooks/final-deliverables/README.md` (with a "Where to start" table)
+  - `docs/team/README.md`
+  - `docs/coach/README.md`
+- The README team table lists each member's assigned issues from GitHub. It does not describe individual contributions beyond that; the team should check it during review.
+- The final-deliverables README stands in for the index until Issue #62 builds it. Once #62 does, link the index from `README.md`.
+- No license is stated. The template asks for one with the Challenge Advisor's approval, and no choice is recorded.
 
 ### 7. Reproduction instructions
 
 - `requirements.txt` includes `ydata-profiling`, which does not install on Python 3.14. Either pin a supported Python version (for example 3.12) in the setup instructions, or move `ydata-profiling` to an optional requirements file for the September EDA profile only.
-- `AGENTS.md` still says `requirements.txt` is empty. Update it.
+- `AGENTS.md` still says `requirements.txt` is empty and that there is no test directory (`tests/` has five test files). Update both.
 - In a fresh virtual environment from a clean clone, follow the documented steps and rerun:
   - `notebooks/final-deliverables/October/Gate 3/final_model_pipeline.ipynb`
   - `notebooks/final-deliverables/November/Gate 2/final_evaluation.ipynb`
@@ -154,7 +165,8 @@ Every September and October issue except #47 and #48 is closed, but 13 reports s
 | Issue #64 report | `docs/team/november/Gate 4/repository_cleanup_and_final_review_report.md` | Repository cleanup and final review (outline). |
 | September Gate 4 report | `docs/team/september/Gate 4/completion_and_handoff_report.md` | Approvals and deferred-item outcomes for Issues #13 and #22. |
 | October Gate 4 report | `docs/team/october/Gate 4/completion_and_handoff_report.md` | Approvals and carried-forward items for Issues #47 and #48. |
-| Project README | `README.md` | Planned (step 6). |
+| Project README | `README.md` | Problem, results, data, method, limitations, setup, and team. |
+| Folder READMEs | `notebooks/final-deliverables/README.md`, `docs/team/README.md`, `docs/coach/README.md` | What each folder holds and where to start. |
 
 ## Method
 
@@ -170,6 +182,7 @@ A status is changed only when approval evidence is found and linked.
 - Step 3: 13 September and October reports were audited. Five now show a recorded approval, one decision record and one split decision were corrected, and six record which approval is missing (see the step 3 table).
 - Step 4: every item that the September and October handoffs carried forward is now marked done, in progress, deferred, or open, with its evidence. All nine OCT recommendations have a recorded outcome. Two of them were only partly carried out: OCT-001 implemented one rare-level rule without comparing alternatives, and OCT-004 tested regularization but not correlated-pair reduction. OCT-009 stays deferred.
 - Step 5: five October reports note the test result. It confirms their conclusions, and none were overturned. The test figures agree across PR #66, PR #68, and the November and October reports.
+- Step 6: the project README now describes the final project instead of the template, and three folder READMEs explain the layout.
 
 ## Anomalies and limitations
 
@@ -197,4 +210,4 @@ A status is changed only when approval evidence is found and linked.
 
 ## Completion
 
-Not complete. Steps 1, 3, 4, and 5 are done, except the team decision on Issues #47 and #48 and the final-model wording that waits on Gate 2 approval. Steps 2 and 6–8 remain.
+Not complete. Steps 1 and 3–6 are done, except the team decision on Issues #47 and #48 and the wording that waits on Gate 2 approval. Steps 2, 7, and 8 remain.

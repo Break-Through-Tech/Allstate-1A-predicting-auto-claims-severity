@@ -1,123 +1,112 @@
-# AI Studio Challenge Project Title
+# Predicting Auto Claims Severity
 
-> 💡 **Note for the team:** This is just a template. Update the above title with your AI Studio Challenge Project name. Remove all guidance notes and example text in this template and populate this README with your own content. You can work on this README throughout AI Studio, and get feedback from your AI Studio Coach and Challenge Advisor before finalizing it.  
+Break Through Tech AI Studio, Fall 2026. Challenge project hosted by Allstate.
 
----
+The final cost of an auto insurance claim can take months to settle, because repairs and legal decisions take time. This project predicts a claim's final paid amount (`loss`) from anonymized claim and vehicle fields. An estimate available when the claim is filed can help set reserves and show what drives high costs. Models are judged by mean absolute error (MAE) in the original `loss` units.
 
-### 👥 **Team Members**
+## Results
 
-**Example:**
+The final model is a CatBoost regressor that uses 75 of the 130 predictors. It was scored once on 28,248 protected test claims that were not used for training, tuning, or model selection.
 
-| Name             | GitHub Handle | Contribution                                                             |
-|------------------|---------------|--------------------------------------------------------------------------|
-| Liam     | @taylornguyen | Data exploration, visualization, overall project coordination            |
-| Jonathan   | @jramirez     | Data collection, exploratory data analysis (EDA), dataset documentation  |
-| Mia     | @aminahassan  | Data preprocessing, feature engineering, data validation                 |
-| Ella      | @pmehta       | Model selection, hyperparameter tuning, model training and optimization  |
-| Ragib       | @chrispark    | Model evaluation, performance analysis, results interpretation           |
-| Junaid       | @chrispark    | Model evaluation, performance analysis, results interpretation           |
+| Model | Test MAE |
+|---|---:|
+| Final top-75 CatBoost | **1,141.57** |
+| Training-mean constant (required baseline) | 1,963.45 |
+| Training-median constant | 1,806.35 |
 
+- CatBoost's test error is 41.86% lower than predicting the training mean for every claim, and 36.80% lower than predicting the training median.
+- Test MAE is 0.46% above validation MAE (1,136.34) and within two standard deviations of the five-fold cross-validation mean (1,153.58 ± 7.19). The model held up on unseen claims.
+- Error grows with claim size. Test MAE is 870.38 for claims below the training 90th percentile, 2,982.06 between the 90th and 99th percentiles, and 9,386.40 at or above the 99th percentile. The model underpredicts 259 of those 265 largest claims; on average it predicts about half of their actual loss.
 
----
+The test evaluation is in pull request #68, which is awaiting review. Its report is [`docs/team/november/Gate 2/final_evaluation_report.md`](docs/team/november/Gate%202/final_evaluation_report.md).
 
-## 🎯 **Project Highlights**
+## Data
 
-**Example:**
+`data/allstate_claims_data.csv`, supplied by Allstate and committed to this repository:
+- 188,318 claims, one row each, with no missing cells or duplicate rows
+- `id`, 116 categorical fields (`cat1`–`cat116`), 14 continuous fields scaled to 0–1 (`cont1`–`cont14`), and the target `loss`
+- The predictors are anonymized, so the project can describe statistical associations but not what any field means or causes.
+- `loss` is heavily right-skewed: median 2,115.57, mean 3,037.34, maximum 121,012.25.
 
-- Developed a machine learning model using `[model type/technique]` to address `[challenge project task]`.
-- Achieved `[key metric or result]`, demonstrating `[value or impact]` for `[host company]`.
-- Generated actionable insights to inform business decisions at `[host company or stakeholders]`.
-- Implemented `[specific methodology]` to address industry constraints or expectations.
+The data was split once, at random with seed 42, before any model was fitted:
 
----
+| Partition | Claims | Use |
+|---|---:|---|
+| Train | 131,822 | Fitting, with five fixed cross-validation folds |
+| Validation | 28,248 | Comparing models and choosing the final one |
+| Protected test | 28,248 | Final evaluation only, scored once in November |
 
-## 👩🏽‍💻 **Setup and Installation**
+## Method
 
-**Provide step-by-step instructions so someone else can run your code and reproduce your results. Depending on your setup, include:**
+The project ran in three monthly milestones, each split into four gates with independent review.
 
-* How to clone the repository
-* How to install dependencies
-* How to set up the environment
-* How to access the dataset(s)
-* How to run the notebook or scripts
+**September: data understanding.** The team checked the data's identity and quality, and profiled the target, the categorical fields (level counts and rare levels), and the continuous fields (distributions, correlations with `loss` and with each other). See the [September report](notebooks/final-deliverables/September/Gate%204/september_report.md).
 
----
+**October: model development.** The team froze the split and the preprocessing rules, fitted constant baselines, and compared model families under the same folds:
 
-## 🏗️ **Project Overview**
+| Model | Predictors | 5-fold CV MAE | Validation MAE |
+|---|---:|---:|---:|
+| Training-mean constant | 0 | 1,968.12 | 1,962.92 |
+| Training-median constant | 0 | 1,810.48 | 1,805.09 |
+| Linear regression | 130 | 1,310.31 | 1,290.13 |
+| Ridge | 130 | 1,308.55 | 1,290.43 |
+| Random forest | 130 | 1,243.54 | 1,223.51 |
+| XGBoost | 130 | 1,183.31 | 1,162.00 |
+| HistGradientBoosting | 130 | 1,172.29 | 1,151.17 |
+| CatBoost | 130 | 1,160.00 | 1,142.33 |
+| **CatBoost, final** | **75** | **1,153.58** | **1,136.34** |
 
-**Describe:**
+Boosted trees beat the linear models by a wide margin. The 75 predictors were the top of a combined CatBoost, permutation, and SHAP importance ranking; they matched all 130 predictors on CV error. The final model uses MAE loss, depth 8, learning rate 0.08, up to 500 iterations, and seed 42, with CatBoost's native handling of the 61 categorical predictors it keeps. See the [October model development report](notebooks/final-deliverables/October/Gate%204/october_model_development_report.md).
 
-- How this project is connected to the Break Through Tech AI Program
-- Your AI Studio host company and the project objective and scope
-- The real-world significance of the problem and the potential impact of your work
+**November: final evaluation and presentation.** The team froze the model, its inputs, and the evaluation procedure, then scored the protected test set once without refitting or changing features. The plan is in pull request #67.
 
----
+## Limitations
 
-## 📊 **Data Exploration**
+- This is one internal held-out evaluation on one random split. It does not show how the model would perform on future claims, in production, or at first filing, and it does not set reserves for individual claims.
+- The September analysis looked at the full dataset, including the claims later held out for testing, and the feature ranking used validation claims. No model was fitted, tuned, or selected on test claims.
+- The largest claims are underpredicted, and the top 1% of test claims is only 265 claims, so their metrics are less stable.
+- The predictors are anonymous, so the important predictors are statistical signals with no confirmed business meaning.
 
-**You might consider describing the following (as applicable):**
+## Repository layout
 
-* The dataset(s) used: origin, format, size, type of data
-* Data exploration and preprocessing approaches
-* Insights from your Exploratory Data Analysis (EDA)
-* Challenges and assumptions when working with the dataset(s)
+| Path | Contents |
+|---|---|
+| [`notebooks/final-deliverables/`](notebooks/final-deliverables/README.md) | Final notebooks, generated results, and gate records, by month and gate. Start here. |
+| [`docs/team/`](docs/team/README.md) | One report per issue, by month and gate, plus templates and the documentation guide. |
+| [`docs/coach/`](docs/coach/README.md) | Milestone guides and session notes from the program. |
+| `notebooks/<name>/` | Each member's working notebooks. Exploratory; the final versions are in `final-deliverables/`. |
+| `tests/` | Checks on committed artifacts (split, baselines, preprocessing, review registers). |
+| [`Challenge-Project-Overview.md`](Challenge-Project-Overview.md) | The challenge as set by Allstate. |
 
-**Potential visualizations to include:**
+## Setup
 
-* Plots, charts, heatmaps, feature visualizations, sample dataset images
+The final runs used Python 3.14 with numpy 2.5.3, pandas 3.0, scikit-learn 1.6.1, and catboost 1.2.10.
 
----
+```sh
+git clone https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity.git
+cd Allstate-1A-predicting-auto-claims-severity
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install jupyterlab
+python -m jupyter lab notebooks
+```
 
-## 🧠 **Model Development**
+`ydata-profiling` in `requirements.txt` does not install on Python 3.14; it is only used for the September data profile. To reproduce the October results, follow [`reproducing_results.md`](notebooks/final-deliverables/October/Gate%204/reproducing_results.md). The final model file is `notebooks/liam-stapley/model_experiment_outputs/final_top75_catboost_model.cbm`; the reproduction notebooks load it rather than retraining.
 
-**You might consider describing the following (as applicable):**
+## Team
 
-* Model(s) used (e.g., CNN with transfer learning, regression models)
-* Feature selection and Hyperparameter tuning strategies
-* Training setup (e.g., % of data for training/validation, evaluation metric, baseline performance)
+| Member | GitHub | Main areas (issue numbers) |
+|---|---|---|
+| Liam Stapley | [@liamstapley](https://github.com/liamstapley) | Data dictionary (#15), split design (#41), baselines (#43), CatBoost and XGBoost modeling (#45), October report and handoff (#47, #48) |
+| Jonathan Deng | [@jonathandeng7](https://github.com/jonathandeng7) | Categorical and target evidence (#16, #19, #21), split design (#41), model comparison (#45), October review (#47), final evaluation (#58) |
+| Ragib Nehal | [@ragib-nehal](https://github.com/ragib-nehal) | Continuous analysis and data quality (#17, #18, #19, #21), leakage-safe inputs (#44), feature experiments (#46), final evaluation plan (#57), documentation (#61) |
+| Mia Chavez | [@MiaChavez1](https://github.com/MiaChavez1) | Analysis contract and target method (#9, #10), continuous evidence (#12), preprocessing plan (#42), leakage-safe inputs (#44), feature experiments (#46) |
+| Junaid Pathan | [@junaid-pathan](https://github.com/junaid-pathan) | Target method and continuous evidence (#10, #12), data quality (#18), model comparison (#45), final evaluation (#58) |
+| Ella Zou | [@ezixuan27](https://github.com/ezixuan27) | Categorical method and evidence (#16, #20), split design (#41), baselines (#43), presentation content (#59) |
 
+All six members share the gate reviews, the presentation (#59, #60), and the final repository review (#64).
 
----
+## Acknowledgements
 
-## 📈 **Results & Key Findings**
-
-**You might consider describing the following (as applicable):**
-
-* Performance metrics (e.g., Accuracy, F1 score, RMSE)
-* How your model performed
-* Insights from evaluating model fairness
-
-**Potential visualizations to include:**
-
-* Confusion matrix, precision-recall curve, feature importance plot, prediction distribution, outputs from fairness or explainability tools
-
----
-
-## 🚀 **Next Steps**
-
-**You might consider addressing the following (as applicable):**
-
-* What are some of the limitations of your model?
-* What would you do differently with more time/resources?
-* What additional datasets or techniques would you explore?
-
----
-
-## 📝 **License**
-
-Specify how your project can be used by others. Choose an appropriate license and link it here (e.g., MIT, Apache 2.0). Make sure your Challenge Advisor approves of the selected license type. 
-
-**Example:**
-This project is licensed under the MIT License.
-
----
-
-## 📄 **References** (Optional but encouraged)
-
-Cite relevant papers, articles, or resources that supported your project.
-
----
-
-## 🙏 **Acknowledgements** (Optional but encouraged)
-
-Thank your Challenge Advisor, host company representatives, TA, and others who supported your project.
+Thanks to our Challenge Advisor, Nancy Zhang of Allstate, and to our Break Through Tech AI Studio coach.
