@@ -1,5 +1,18 @@
 # October Model Development Report
 
+## November test result (Issue #61, 2026-11-30)
+
+The November final evaluation (Issue #58, PR #68) scored the frozen top-75 CatBoost model once on the 28,248 protected test claims. PR #68 has not merged and the Gate 2 approval is not yet recorded, so these figures are pending review. Test MAE is 1,141.57, 41.86% below the training-mean constant (1,963.45) and 36.80% below the training-median constant (1,806.35). That is 0.46% above validation MAE (1,136.34) and inside the CV mean ± 2 SD range (1,139.20 to 1,167.96).
+
+This report describes October as it stood before the test partition was
+opened. The test result confirms the validation result and the "Error Patterns"
+finding: on test, CatBoost MAE is 870.38 below p90 (25,424 claims), 2,982.06
+from p90 to p99 (2,559), and 9,386.40 at or above p99 (265), where 259 of 265
+claims are underpredicted. Only CatBoost and the two constants were scored on
+test, so the ranking of model families remains a validation result.
+
+Sources: `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/final_evaluation_summary.md` (PR #68); [Issue #58 report](../../../../docs/team/november/Gate%202/final_evaluation_report.md).
+
 ## Overview
 
 October focused on establishing a reproducible modeling process for Allstate claim severity prediction using the frozen modeling dataset `OCT-MD-001` and split `OCT-SPLIT-001`.

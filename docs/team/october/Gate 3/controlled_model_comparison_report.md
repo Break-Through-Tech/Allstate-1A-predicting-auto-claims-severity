@@ -1,15 +1,40 @@
 # Issue #45: Controlled Model Comparison
 
-**Status:** Ready for final review
+**Status:** Approved (original review 2026-11-03; extension review 2026-11-10)
 
 **Original Author/Owner:** Junaid Pathan  
 **Extended Modeling:** Liam Stapley  
 **Original Reviewer:** Ragib Nehal  
-**Final Extension Reviewer:** Pending
+**Final Extension Reviewers:** Ragib Nehal, Jonathan Deng
 
 **Original artifact version:** Workflow Run `OCT-JP-MODEL-COMPARISON-001`; review rerun from commit `7c5ba0c`; merged in PR #55 as commit `87c736e`
 
 ---
+
+## Status audit (Issue #61, 2026-11-30)
+
+Issue #45 was closed on 2026-11-10. The original Ridge/HGB comparison was
+approved by Ragib Nehal on [2026-11-03](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/45#issuecomment-6615611589)
+([PR #55 review](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/pull/55#issuecomment-6615110001)). The CatBoost/XGBoost
+extension was verified by Ragib Nehal and Jonathan Deng on 2026-11-10 in
+[`October/Gate 4/independent_review.md`](../../../../notebooks/final-deliverables/October/Gate%204/independent_review.md). Ragib
+Nehal's commit `68031da` also added the 11 extended runs to the experiment
+register; the modeling itself was done by Liam Stapley. Ella Zou approved the
+October Gate 4 bundle on Issue #47 on
+[2026-11-16](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/47#issuecomment-6903638520). This file was renamed from
+`controllled_model_comparison_report.md` during this audit.
+
+## November test result (Issue #61, 2026-11-30)
+
+The November final evaluation (Issue #58, PR #68) scored the frozen top-75 CatBoost model once on the 28,248 protected test claims. PR #68 has not merged and the Gate 2 approval is not yet recorded, so these figures are pending review. Test MAE is 1,141.57, 41.86% below the training-mean constant (1,963.45) and 36.80% below the training-median constant (1,806.35). That is 0.46% above validation MAE (1,136.34) and inside the CV mean ± 2 SD range (1,139.20 to 1,167.96).
+
+The test result is consistent with this report's CatBoost validation result.
+Only CatBoost and the two constants were scored on test, so the ranking of the
+other model families remains a validation result. The tail pattern repeats on
+test: CatBoost MAE at or above p99 is 9,386.40 (265 claims), and 259 of those
+claims are underpredicted.
+
+Sources: `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/final_evaluation_summary.md` (PR #68); [Issue #58 report](../../november/Gate%202/final_evaluation_report.md).
 
 ## Scope
 
@@ -41,12 +66,12 @@ The protected test partition remains outside the model-selection process and has
 
 | Artifact | Location | Purpose |
 |---|---|---|
-| Original controlled comparison notebook | `notebooks/final-deliverables/October/Gste 3/controlled_model_comparison/task_45_controlled_model_comparison.ipynb` | Executes the original Ridge/HGB comparison, cross-validation, validation comparison, diagnostics, and iteration. |
-| Original model comparison | `notebooks/final-deliverables/October/Gste 3/controlled_model_comparison/model_comparison_results/model_comparison.csv` | Records the original baselines, Ridge, and HistGradientBoosting results. |
-| Original experiment register | `notebooks/final-deliverables/October/Gste 3/controlled_model_comparison/model_comparison_results/experiment_register.csv` | Preserves hypotheses, settings, negative results, interpretations, and next decisions from the original controlled comparison. |
-| Original tuning-grid results | `notebooks/final-deliverables/October/Gste 3/controlled_model_comparison/model_comparison_results/tuning_grid_results.csv` | Records Ridge and HistGradientBoosting training-fold searches. |
-| Original tail diagnostics | `notebooks/final-deliverables/October/Gste 3/controlled_model_comparison/model_comparison_results/tail_error_diagnostics.csv` | Reports original validation MAE by claim-loss segment. |
-| Original validation predictions | `notebooks/final-deliverables/October/Gste 3/controlled_model_comparison/model_comparison_results/validation_predictions.csv` | Provides row-level predictions for independent verification of the original comparison. |
+| Original controlled comparison notebook | `notebooks/final-deliverables/October/Gate 3/controlled_model_comparison/task_45_controlled_model_comparison.ipynb` | Executes the original Ridge/HGB comparison, cross-validation, validation comparison, diagnostics, and iteration. |
+| Original model comparison | `notebooks/final-deliverables/October/Gate 3/controlled_model_comparison/model_comparison_results/model_comparison.csv` | Records the original baselines, Ridge, and HistGradientBoosting results. |
+| Original experiment register | `notebooks/final-deliverables/October/Gate 3/controlled_model_comparison/model_comparison_results/experiment_register.csv` | Preserves hypotheses, settings, negative results, interpretations, and next decisions from the original controlled comparison. |
+| Original tuning-grid results | `notebooks/final-deliverables/October/Gate 3/controlled_model_comparison/model_comparison_results/tuning_grid_results.csv` | Records Ridge and HistGradientBoosting training-fold searches. |
+| Original tail diagnostics | `notebooks/final-deliverables/October/Gate 3/controlled_model_comparison/model_comparison_results/tail_error_diagnostics.csv` | Reports original validation MAE by claim-loss segment. |
+| Original validation predictions | `notebooks/final-deliverables/October/Gate 3/controlled_model_comparison/model_comparison_results/validation_predictions.csv` | Provides row-level predictions for independent verification of the original comparison. |
 | Liam model experiments | `notebooks/liam-stapley/liam_model_experiments.ipynb` | Evaluates CatBoost, XGBoost, feature importance, feature selection, and final CatBoost iteration. |
 | Full-feature comparison | `notebooks/liam-stapley/model_experiment_outputs/full_feature_model_comparison.csv` | Records the initial full-feature CatBoost and XGBoost comparison. |
 | Aggregate feature ranking | `notebooks/liam-stapley/model_experiment_outputs/aggregate_feature_ranking.csv` | Combines model importance, permutation importance, and SHAP rankings. |
@@ -56,7 +81,7 @@ The protected test partition remains outside the model-selection process and has
 | Final validation predictions | `notebooks/liam-stapley/model_experiment_outputs/final_catboost_validation_predictions.csv` | Preserves row-level predictions from the final fitted model. |
 | Selected features | `notebooks/liam-stapley/model_experiment_outputs/final_catboost_features.csv` | Records the 75 predictors required by the final model. |
 | Final fitted model | `notebooks/liam-stapley/model_experiment_outputs/final_top75_catboost_model.cbm` | Serialized fitted CatBoost model for reuse without retraining. |
-| Final model comparison notebook | `notebooks/final-deliverables/October/Gate 3/final_model_comparison.ipynb` | Consolidates the strongest results from all major tested model families. |
+| Final model comparison notebook | `notebooks/final-deliverables/October/Gate 3/controlled_model_comparison/final_model_comparison.ipynb` | Consolidates the strongest results from all major tested model families. |
 | Final comparison outputs | `notebooks/final-deliverables/October/Gate 3/final_model_comparison_results/` | Stores the final overall, tail, and stability comparison tables. |
 | Final model pipeline | `notebooks/final-deliverables/October/Gate 3/final_model_pipeline.ipynb` | Loads the frozen inputs, selected features, and saved CatBoost model and reproduces validation predictions without retraining. |
 | Final pipeline outputs | `notebooks/final-deliverables/October/Gate 3/final_model_pipeline_results/` | Stores reproduced predictions and the final pipeline receipt. |
@@ -367,19 +392,19 @@ The original review therefore remains valid for the Ridge/HGB portion of Issue #
 
 Before closing Issue #45, an independent reviewer should confirm:
 
-- [ ] Final CatBoost `.cbm` model loads successfully.
-- [ ] Final feature list contains 75 unique predictors.
-- [ ] Final pipeline contains exactly 28,248 validation claims.
-- [ ] Saved final validation predictions reproduce the reported validation MAE.
-- [ ] Final five-fold CV result is 1,153.58 with CV SD 7.19.
-- [ ] Final comparison tables match the saved experiment artifacts.
-- [ ] Tail-support counts remain 25,422 / 2,547 / 279.
-- [ ] No test predictions or test metrics were produced.
-- [ ] Final pipeline executes from a fresh kernel.
+- [x] Final CatBoost `.cbm` model loads successfully.
+- [x] Final feature list contains 75 unique predictors.
+- [x] Final pipeline contains exactly 28,248 validation claims.
+- [x] Saved final validation predictions reproduce the reported validation MAE.
+- [x] Final five-fold CV result is 1,153.58 with CV SD 7.19.
+- [x] Final comparison tables match the saved experiment artifacts.
+- [x] Tail-support counts remain 25,422 / 2,547 / 279.
+- [x] No test predictions or test metrics were produced.
+- [x] Final pipeline executes from a fresh kernel.
 
-**Final extension reviewed by:** Pending  
-**Review date:** Pending  
-**Review notes:** Pending
+**Final extension reviewed by:** Ragib Nehal, Jonathan Deng\
+**Review date:** 2026-11-10\
+**Review notes:** Recorded in [`October/Gate 4/independent_review.md`](../../../../notebooks/final-deliverables/October/Gate%204/independent_review.md) against commit `164653a`. Validation MAE `1136.341877632517` reproduced on 28,248 claims (maximum prediction difference `3.64e-12`); the CV result, 75-feature list and tail supports matched the saved artifacts; no protected-test predictions or metrics were found. Validation-based permutation/SHAP ranking and unavailable historical XGBoost/SHAP versions are documented limitations, not blocking discrepancies.
 
 ---
 
@@ -400,9 +425,9 @@ Before closing Issue #45, an independent reviewer should confirm:
 - [x] Final selected feature list saved.
 - [x] Final model comparison produced.
 - [x] Protected test partition remains unused.
-- [ ] Final CatBoost pipeline reproduced from a fresh kernel.
-- [ ] Final CatBoost extension independently verified.
-- [ ] Extended CatBoost/XGBoost experiments added to the experiment register.
+- [x] Final CatBoost pipeline reproduced from a fresh kernel.
+- [x] Final CatBoost extension independently verified.
+- [x] Extended CatBoost/XGBoost experiments added to the experiment register.
 
 ---
 

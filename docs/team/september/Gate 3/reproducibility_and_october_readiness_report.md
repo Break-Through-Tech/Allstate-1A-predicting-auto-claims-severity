@@ -1,7 +1,21 @@
 # Issue #14: Reproducibility and October-Readiness Evidence
 
-**Status:** Automated reproducibility complete; final team sign-off pending  
+**Status:** Independent review complete (Ragib Nehal, 2026-10-06); closed without a recorded team sign-off\
 **Gate:** 3
+
+## Status audit (Issue #61, 2026-11-30)
+
+Issue #14 was closed on 2026-10-17. Ragib Nehal completed the independent
+review of workflow run `G3-20260929T042604Z-5ece32b7` at commit `5ece32b` on
+[2026-10-06](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/14#issuecomment-6010718801). The team sign-off was not
+recorded: [`gate3_signoff.csv`](../../../../notebooks/final-deliverables/September/Gate%203/reproducibility-and-october-readiness/gate3_signoff.csv) still has
+`team_approval = pending`, and Code Cells 10 and 11 were not rerun.
+
+The VS Code/local Jupyter runtime deviation was accepted in one recorded team
+approval, Ragib Nehal's on Issue #22
+([2026-10-06](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/22#issuecomment-6025856423)). No Google Colab rerun
+was recorded. The "Human Review Still Required" section below describes the
+state before the issue closed.
 
 ## Scope
 

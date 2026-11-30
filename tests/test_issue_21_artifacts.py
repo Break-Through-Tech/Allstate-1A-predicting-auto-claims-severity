@@ -14,7 +14,7 @@ EVIDENCE_DIR = (
     / "notebooks/final-deliverables/September/Gate 3"
     / "findings-and-limitations"
 )
-NOTEBOOK_PATH = ROOT / "notebooks/ragib-nehal/ragib_nehal_task_13.ipynb"
+NOTEBOOK_PATH = ROOT / "notebooks/ragib-nehal/sep-notebooks/ragib_nehal_task_13.ipynb"
 REGISTER_PATH = GATE2 / "findings_register.csv"
 REVIEW_REGISTER_PATH = GATE2 / "independent_review_register.csv"
 REPORT_PATH = ROOT / "docs/team/september/Gate 3/findings_and_limitations_report.md"
