@@ -1,12 +1,21 @@
 # Gate 1: Evaluation and Split Design
 
-**Status:** Ready for review
+**Status:** Approved (Liam Stapley, 2026-10-17)
 
 **Owner(s):** Ella Zou, Liam Stapley
 
-**Reviewer:** pending
+**Reviewer:** Liam Stapley
 
-**Artifact version:** `31a93b8` (branch `ella-zou`)
+**Artifact version:** `31a93b8` (branch `ella-zou`); merged in PR #49 as `a9c7ad4`
+
+## Status audit (Issue #61, 2026-11-30)
+
+Issue #41 was closed on 2026-10-17. Liam Stapley approved
+[PR #49](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/pull/49) (opened by Ella Zou) on 2026-10-17, including the 2% /
+5% distribution thresholds, the 3-iteration cap and the 1% stopping rule, and
+summarized the result on [Issue #41](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/41#issuecomment-6229072862).
+Liam Stapley is also listed as a co-owner of this report. No other team
+approvals were recorded.
 
 ## Scope
 
@@ -97,7 +106,7 @@ representation.
 
 - [x] Final notebook runs from a fresh kernel (executed headlessly with nbclient).
 - [x] Required outputs were generated and checked (`tests/test_october_split_artifacts.py`, 16 tests pass).
-- [X] Issue requirements have been completed (pending team approval of proposed thresholds and stopping rule).
+- [X] Issue requirements have been completed; the thresholds and stopping rule were approved in the PR #49 review.
 - [x] Calculated outputs match the recorded source and configuration.
 - [X] Independent review completed, if required.
 

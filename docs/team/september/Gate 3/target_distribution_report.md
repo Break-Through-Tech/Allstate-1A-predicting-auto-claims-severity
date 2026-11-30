@@ -16,7 +16,7 @@ Reproduce and explain the required target-distribution verification values from 
 
 | Artifact | Location | Purpose |
 |---|---|---|
-| Issue #19 notebook | [ragib_nehal_task_10.ipynb](../../../../notebooks/ragib-nehal/ragib_nehal_task_10.ipynb) | Reproducible source verification, target analysis, interpretation, artifact generation, and validation workflow. |
+| Issue #19 notebook | [ragib_nehal_task_10.ipynb](../../../../notebooks/ragib-nehal/sep-notebooks/ragib_nehal_task_10.ipynb) | Reproducible source verification, target analysis, interpretation, artifact generation, and validation workflow. |
 | Target-distribution summary | [target_distribution_summary.csv](../../../../notebooks/final-deliverables/September/Gate%203/target_distribution_evidence/target_distribution_summary.csv) | Records the original-unit summary statistics, percentiles, skewness, IQR threshold, high-loss count and share, and raw-histogram clipping disclosure. |
 | Target-distribution views | [target_distribution_views.png](../../../../notebooks/final-deliverables/September/Gate%203/target_distribution_evidence/target_distribution_views.png) | Combines the p99-limited raw histogram, full-range `log1p(loss)` histogram, and full-range raw boxplot. |
 

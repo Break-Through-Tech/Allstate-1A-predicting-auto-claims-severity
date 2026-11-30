@@ -1,8 +1,17 @@
 # Issue #40: September Handoff and Modeling Contract
 
-**Status:** Ready for team review  
+**Status:** Closed with one recorded team approval (issue closed 2026-10-17)\
 **Owners:** Liam Stapley, Jonathan Deng  
 **Milestone:** Modeling / October
+
+## Status audit (Issue #61, 2026-11-30)
+
+Issue #40 was closed on 2026-10-17. One team approval is recorded: Ragib Nehal
+approved the modeling contract and decision record on
+[2026-10-13](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/40#issuecomment-6153546000). The other team members'
+approvals were not recorded, and the "Modeling contract reviewed" and "GitHub
+Projects board updated" boxes in
+[`october_decision_record.md`](october_decision_record.md) remain unchecked.
 
 ## Scope
 

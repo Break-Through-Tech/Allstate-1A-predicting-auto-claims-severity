@@ -1,12 +1,28 @@
 # Issue #10: Target-Analysis Method
 
-**Status:** Ready for final verification
+**Status:** Approved (Liam Stapley, 2026-10-04)
 
 **Authors:** Mia Chavez and Junaid Pathan
 
 **Reviewer:** Liam Stapley
 
-**Review result:** Minor changes requested
+**Review result:** Approved after requested changes
+
+## Status audit (Issue #61, 2026-11-30)
+
+Issue #10 was closed on 2026-09-28. Liam Stapley requested two changes on
+[2026-09-24](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/10#issuecomment-5806040798): explicit source and
+target-validity checks, and a note that the 99th-percentile cut applies only to
+the histogram. The approval after those changes is recorded in the Gate 2
+registers rather than in this report:
+
+- [`independent_review_register.csv`](../../../../notebooks/final-deliverables/September/Gate%202/independent_review_register.csv),
+  row `#10`: approved by Liam Stapley on 2026-10-04 for `target_analysis.ipynb`
+  (SHA-256 `18b2b4fc…d54f`).
+- [`method_approvals.csv`](../../../../notebooks/final-deliverables/September/Gate%202/method_approvals.csv), "Target views":
+  approved by Liam Stapley on 2026-10-04.
+
+The "Pending" review date and commit fields below were not filled in.
 
 ## Scope
 

@@ -2,21 +2,21 @@
 
 ## Project Structure & Module Organization
 
-`data/allstate_claims_data.csv` is the supplied dataset; keep outputs separate from it. Group notebooks by milestone under `notebooks/` (for example, `notebooks/September/Gate 1/`). `notebooks/EDA-Design.md` records the exploration plan; `docs/coach/` contains event notes and milestones. See `Challenge-Project-Overview.md` for the problem definition and `README.md` for results. There is no application source tree or test directory yet.
+`data/allstate_claims_data.csv` is the supplied dataset; keep outputs separate from it. Reviewed milestone work goes under `notebooks/final-deliverables/<Month>/Gate N/` (for example, `notebooks/final-deliverables/October/Gate 3/`); each member's exploratory notebooks are in `notebooks/<name>/`. `docs/coach/` contains event notes and milestones. See `Challenge-Project-Overview.md` for the problem definition and `README.md` for results. There is no application source tree. `tests/` holds `unittest` checks on committed artifacts.
 
 ## Development Commands
 
 For local Jupyter, work from the repository root:
 
 ```sh
-python3 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip install jupyterlab
 python -m jupyter lab notebooks
 ```
 
-`requirements.txt` is currently empty; add and install packages your notebook imports. There is no build command. Run notebooks from top to bottom before sharing them.
+Use Python 3.14; `requirements.txt` pins scikit-learn and catboost to the versions used for the final results, and scikit-learn 1.6.1 does not install on Python 3.15. Add any other package your notebook imports. There is no build command. Run notebooks from top to bottom before sharing them.
 
 ## Google Colab and Drive Paths
 
@@ -40,7 +40,7 @@ Replace `<your-folder>` and check `csv_path.exists()` before loading. Do not cop
 
 ## Coding Style & Naming Conventions
 
-Use four spaces for Python indentation, `snake_case` for variables and notebook filenames, and descriptive Markdown headings. Explain each analysis near its code. Name notebooks by milestone and task, such as `notebooks/October/task_2_baseline.ipynb`. Keep generated reports, checkpoints, virtual environments, and derived datasets out of commits. No formatter or linter is configured; use PEP 8 style.
+Use four spaces for Python indentation, `snake_case` for variables and notebook filenames, and descriptive Markdown headings. Explain each analysis near its code. Name notebooks by milestone and task, such as `notebooks/final-deliverables/October/Gate 2/constant_baselines.ipynb`. Keep generated reports, checkpoints, virtual environments, and derived datasets out of commits. No formatter or linter is configured; use PEP 8 style.
 
 ## Issue Reports & Reviews
 
@@ -48,7 +48,7 @@ Use the canonical templates in `docs/team/templates/` when creating or updating 
 
 ## Testing Guidelines
 
-No test framework or coverage threshold is configured. For notebook changes, restart the kernel and run all cells; check outputs against the narrative. For models, report mean absolute error (MAE) on held-out data, fit preprocessing only on training data, and document the split and random seed. Add tests under `tests/` for reusable Python modules.
+Run `python -m unittest discover -s tests` from the repository root. No coverage threshold is configured. For notebook changes, restart the kernel and run all cells; check outputs against the narrative. For models, report mean absolute error (MAE) on held-out data, fit preprocessing only on training data, and document the split and random seed. Add tests under `tests/` for reusable Python modules.
 
 ## Post-Implementation Cleanup
 

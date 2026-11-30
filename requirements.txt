@@ -1,3 +1,5 @@
+# Python 3.14. scikit-learn and catboost are pinned to the versions used
+# for the final model and results.
 ipykernel
 nbformat
 nbclient
@@ -9,4 +11,3 @@ scipy
 scikit-learn==1.6.1
 catboost==1.2.10
 jinja2
-ydata-profiling

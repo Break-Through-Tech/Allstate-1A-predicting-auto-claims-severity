@@ -1,9 +1,26 @@
 # Issue #16: Categorical-Analysis Method
 
-**Status:** Reviewed 
+**Status:** Approved (Liam Stapley, 2026-10-04)
 **Authors:** @ezixuan27 and @jonathandeng7  
-**Reviewer:** Liam Stapley, Jonathan Deng
-**Review result:** Numerical requirements covered
+**Reviewer:** Liam Stapley
+**Review result:** Approved
+
+## Status audit (Issue #61, 2026-11-30)
+
+Issue #16 was closed on 2026-09-28. Ella Zou answered both open questions (the
+fewer-than-188-claims rare-level threshold and the plotting coverage) on
+[2026-09-28](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/16#issuecomment-5866378665). The final approval is
+recorded in the September Gate 2 registers rather than in this report:
+
+- [`independent_review_register.csv`](../../../../notebooks/final-deliverables/September/Gate%202/independent_review_register.csv),
+  row `#16`: approved by Liam Stapley on 2026-10-04 for
+  `categorical_analysis_method.ipynb` (SHA-256 `98ac02eb…9289`).
+- [`method_approvals.csv`](../../../../notebooks/final-deliverables/September/Gate%202/method_approvals.csv), "Rare-level rule":
+  approved by Liam Stapley on 2026-10-04.
+
+The register identifies the reviewed version by file hash, so the "Artifact
+commit: Pending" field below was not filled in. Jonathan Deng is a co-author;
+the recorded independent reviewer is Liam Stapley.
 
 ## Scope
 

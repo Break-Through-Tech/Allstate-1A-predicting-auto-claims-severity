@@ -1,12 +1,25 @@
 # Issue #42: Preprocessing and Experiment Plan
 
-**Status:** In progress — independent review complete; full-team approval pending
+**Status:** Independent review complete (Ragib Nehal, 2026-10-27); closed without recorded full-team approval
 
 **Owner:** Mia Chavez
 
 **Reviewer:** Ragib Nehal
 
-**Artifact version:** `OCT-PLAN-001`; PR #53 working tree reviewed 2026-10-27; final commit pending
+**Artifact version:** `OCT-PLAN-001`; PR #53 working tree reviewed 2026-10-27; merged as `0133815` on 2026-10-27
+
+## Status audit (Issue #61, 2026-11-30)
+
+Issue #42 was closed on 2026-11-08. Ragib Nehal's independent review is
+recorded on [2026-10-27](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/42#issuecomment-6434551320) and in the
+[Gate 1 approval record](../../../../notebooks/final-deliverables/October/Gate%201/gate1_approval_record.md). PR #53 was merged as
+`0133815` on 2026-10-27, but the approval record in that commit still lists the
+commit as pending. No other team approvals or Gate 1 pass decision were
+recorded, and the open items listed in the review (rare-level threshold
+confirmation and owners for E02 and O1–O4) were not formally closed. Later
+work used the planned approaches: E02 (histogram gradient boosting) was run by
+Junaid Pathan under Issue #45 (PR #55), and O1 was run by Ragib Nehal under
+Issue #46 (PR #56).
 
 ## Scope
 

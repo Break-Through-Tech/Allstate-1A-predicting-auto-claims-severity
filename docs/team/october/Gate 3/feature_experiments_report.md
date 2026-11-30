@@ -1,12 +1,41 @@
 # Issue #46: Feature Experiments Report
 
-**Status:** Ready for independent review
+**Status:** Independent review approved (Liam Stapley, 2026-11-08); Gate 3 team approval not recorded
 
 **Owner:** Ragib Nehal
 
-**Reviewer:** Mia Chavez (pending)
+**Reviewer:** Liam Stapley (Mia Chavez was assigned; no review from her was recorded)
 
 **Artifact version:** Workflow Run `OCT-RN-FEATURE-REVIEW-001`; notebook code commit `b22c13bdb56c939225000bf820ab8642f99a5726`; exact file hashes in `notebooks/ragib-nehal/oct-notebooks/feature-experiments-review/receipt/artifact_manifest.csv`
+
+## Status audit (Issue #61, 2026-11-30)
+
+Issue #46 was closed on 2026-11-08. Liam Stapley approved [PR #56](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/pull/56)
+on 2026-11-08 for commit `c089482`, after verifying the hashes, manifest,
+validation IDs, test exclusion, validation MAEs, retained E02 configuration and
+the verification script, and rerunning the error analysis from a fresh kernel.
+PR #56 was merged as `48e3ed8`.
+
+His review says the results were recorded in
+[`review_checklist.md`](../../../../notebooks/ragib-nehal/oct-notebooks/feature-experiments-review/review/review_checklist.md) and
+[`gate3_approval_record.md`](../../../../notebooks/ragib-nehal/oct-notebooks/feature-experiments-review/review/gate3_approval_record.md), but those updates
+were never committed: both files still show "Pending" on `main`. The Gate 3
+team approval table is therefore not recorded, although the
+[closing comment](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/46#issuecomment-6719679796) describes Gate 3 as
+complete. The "Reviewed by" and "Review date" fields below were not filled in.
+
+## November test result (Issue #61, 2026-11-30)
+
+The November final evaluation (Issue #58, PR #68) scored the frozen top-75 CatBoost model once on the 28,248 protected test claims. PR #68 has not merged and the Gate 2 approval is not yet recorded, so these figures are pending review. Test MAE is 1,141.57, 41.86% below the training-mean constant (1,963.45) and 36.80% below the training-median constant (1,806.35). That is 0.46% above validation MAE (1,136.34) and inside the CV mean ± 2 SD range (1,139.20 to 1,167.96).
+
+The top-75 subset was chosen with a validation-informed ranking. Its test MAE
+is close to its validation MAE, so the test set gives no sign that this choice
+overstated performance. It is one held-out split and does not replace selection
+inside the CV folds (O3), which was not run. The O1 decision is unchanged. The
+underprediction of the largest claims found in the error analysis repeats on
+test (259 of 265 claims at or above p99).
+
+Sources: `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/final_evaluation_summary.md` (PR #68); [Issue #58 report](../../november/Gate%202/final_evaluation_report.md).
 
 ## Scope
 
