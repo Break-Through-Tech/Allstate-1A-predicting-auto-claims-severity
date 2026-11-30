@@ -6,14 +6,14 @@ from a committed project artifact; the source is listed under each slide.
 **Status:** Draft. With Challenge Advisor approval, Jonathan Deng ran the
 November Gate 2 protected-test evaluation on 2026-11-16 (branch `jonathan`,
 commit `ffdcb78`). Ella Zou independently reproduced every test metric on
-2026-11-17 (`notebooks/final-deliverables/November/Gate 2/independent_review.md`,
-in PR #68).
+2026-11-17 (`notebooks/final-deliverables/November/Gate 2/independent_review.md`).
 On 2026-11-30 the evaluation outputs were regenerated to match the frozen plan
-(commit `6504eed`), with identical predictions and metrics. The outputs are now in
+(commit `6504eed`). Predictions are identical, and the metrics match within 1e-6.
+Ella Zou re-verified the regenerated outputs (36/36 checks) and approved Gate 2 on
+2026-11-30, and the evaluation was merged to `main` in PR #68. The outputs are in
 `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/`.
-Test numbers on slides 9–11 are marked **(test)**. They come from the
-not-yet-merged `jonathan` branch, and formal Gate 2 approval is still pending.
-Re-check them against the merged Gate 2 artifacts before Gate 3 approval.
+Test numbers on slides 9–11 are marked **(test)**. They were re-checked against
+the merged Gate 2 artifacts on 2026-11-30.
 
 ## Evidence labels
 
@@ -248,7 +248,7 @@ Owners follow the team outline; the team should confirm them in the Gate 3 revie
 - A teammate independently reproduced every test number from the saved model; the largest prediction difference was 1.8e-12.
 - This is our least-exposed estimate, but it is still an internal random split, not future-period performance.
 
-**Sources** (PR #68, branch `jonathan`; outputs from commit `6504eed`; not yet merged)
+**Sources** (merged in PR #68; outputs from commit `6504eed`)
 - `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/final_evaluation_summary.csv`
 - `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/final_evaluation_receipt.json`
 - `notebooks/final-deliverables/November/Gate 2/independent_review.md` (reproduction)
@@ -281,7 +281,7 @@ CatBoost MAE by segment:
 - Validation:
   - `notebooks/liam-stapley/model_experiment_outputs/final_catboost_tail_diagnostics.csv`
   - `notebooks/ragib-nehal/oct-notebooks/feature-experiments-review/outputs/error_diagnostics.csv` (mean-constant rows)
-- Test (PR #68, branch `jonathan`, commit `6504eed`): `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/final_tail_diagnostics.csv` (test mean prediction = mean actual loss + `mean_signed_error`)
+- Test (merged in PR #68, commit `6504eed`): `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/final_tail_diagnostics.csv` (test mean prediction = mean actual loss + `mean_signed_error`)
 
 ---
 
@@ -377,7 +377,7 @@ Confirmed correct in the outline:
 ## Gate 3 checklist
 
 - [x] Fill test results from the November Gate 2 artifacts (2026-11-17)
-- [ ] Re-check the test numbers after the `jonathan` branch is merged and Gate 2 is approved
+- [x] Re-check the test numbers after the `jonathan` branch is merged and Gate 2 is approved (2026-11-30; all slide 9–11 test values match the merged artifacts)
 - [ ] Confirm speaker owners in the team review
 - [ ] Team deck review; record requested changes and open questions below
 - [ ] At least one full walkthrough before Gate 3 approval
