@@ -24,6 +24,19 @@ team approval table is therefore not recorded, although the
 [closing comment](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/46#issuecomment-6719679796) describes Gate 3 as
 complete. The "Reviewed by" and "Review date" fields below were not filled in.
 
+## November test result (Issue #61, 2026-11-30)
+
+The November final evaluation (Issue #58, PR #68) scored the frozen top-75 CatBoost model once on the 28,248 protected test claims. PR #68 has not merged and the Gate 2 approval is not yet recorded, so these figures are pending review. Test MAE is 1,141.57, 41.86% below the training-mean constant (1,963.45) and 36.80% below the training-median constant (1,806.35). That is 0.46% above validation MAE (1,136.34) and inside the CV mean ± 2 SD range (1,139.20 to 1,167.96).
+
+The top-75 subset was chosen with a validation-informed ranking. Its test MAE
+is close to its validation MAE, so the test set gives no sign that this choice
+overstated performance. It is one held-out split and does not replace selection
+inside the CV folds (O3), which was not run. The O1 decision is unchanged. The
+underprediction of the largest claims found in the error analysis repeats on
+test (259 of 265 claims at or above p99).
+
+Sources: `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/final_evaluation_summary.md` (PR #68); [Issue #58 report](../../november/Gate%202/final_evaluation_report.md).
+
 ## Scope
 
 Issue #46 records the October feature inclusion decision, runs optional

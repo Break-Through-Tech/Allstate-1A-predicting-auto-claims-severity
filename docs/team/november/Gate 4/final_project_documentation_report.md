@@ -66,11 +66,48 @@ Every September and October issue except #47 and #48 is closed, but 13 reports s
 - `controlled_model_comparison_report.md` listed six artifacts under `October/Gste 3/`, the folder's name before commit `ddc116d` renamed it. The paths now read `October/Gate 3/`.
 - Still open: Issues #47 and #48 lack approvals from Liam Stapley, Mia Chavez, and Junaid Pathan, and #47 also lacks approval comments from Ragib Nehal and Jonathan Deng. The team has to decide whether to collect them or close with the gap recorded.
 
-### 5. Outdated conclusions
+### 5. Outdated conclusions (done on this branch, except the wording that waits on Gate 2)
 
-- Replace "provisional candidate" with "final model" wherever the frozen top-75 CatBoost model is meant, after Gate 2 is approved.
-- Check the model-comparison, feature-experiment, and October model-development reports for conclusions the November test result changes or confirms. Add a short note with a link; do not rewrite the history.
-- Check that the slide content, the summary tables, and `final_evaluation_summary.md` all use the same numbers (CatBoost test MAE 1,141.57, 41.86% and 36.80% improvements).
+- Five October reports now have a "November test result (Issue #61, 2026-11-30)" section. Each gives the test result, says what it confirms, and links the Issue #58 report:
+  - `October/Gate 4/decision_record.md`
+  - `October/Gate 4/october_model_development_report.md`
+  - `october/Gate 3/controlled_model_comparison_report.md`
+  - `october/Gate 3/feature_experiments_report.md`
+  - `october/Gate 2/reproducible_baselines_report.md`
+
+  The test result changes none of their conclusions. It confirms:
+  - the CatBoost validation result
+  - the frozen constants
+  - the underprediction of the largest claims
+
+  Two conclusions remain validation results, because only CatBoost and the two constants were scored on test:
+  - the ranking of model families
+  - the top-75 choice
+
+  The original text was not rewritten. `november_handoff.md` was left alone because PR #66 edits it.
+- "Provisional" in the October records describes the model as it stood in October, so it stays. Only current-state text should call the model final, and only after Gate 2 is approved:
+  - the README (step 6)
+  - the "Reproduce provisional candidate" heading in `reproducing_results.md` (step 7)
+  - the "pending review" sentence in the five notes above
+- Number check: these files agree on the test figures:
+  - `presentation_content.md` (PR #66 at `c70dec9`)
+  - `final_evaluation_summary.md` and the result CSVs (PR #68 at `6504eed`)
+  - the Issue #58 report
+  - the October Gate 4 report
+
+  The agreed figures:
+  - MAE: 1,141.57 (CatBoost), 1,963.45 (mean constant), 1,806.35 (median constant)
+  - improvements: 41.86% and 36.80%
+  - segment support: 25,424 / 2,559 / 265
+  - segment MAE: 870.38 / 2,982.06 / 9,386.40
+  - 259 of 265 highest-loss claims underpredicted
+
+  The slides round to one decimal (41.9%, 36.8%). The derived slide figures were checked against the PR #68 CSVs and match:
+  - mean actual vs predicted loss per segment
+  - the 0.25-point change from the validation improvements
+  - 11× the ordinary-claim error
+
+  One figure could be confused with the test MAE: the 250-iteration top-75 validation MAE, 1,141.14. It appears only in the October feature-subset tables, and `presentation_content.md` already keeps the 250- and 500-iteration runs apart.
 
 ### 6. README files
 
@@ -132,6 +169,7 @@ A status is changed only when approval evidence is found and linked.
 
 - Step 3: 13 September and October reports were audited. Five now show a recorded approval, one decision record and one split decision were corrected, and six record which approval is missing (see the step 3 table).
 - Step 4: every item that the September and October handoffs carried forward is now marked done, in progress, deferred, or open, with its evidence. All nine OCT recommendations have a recorded outcome. Two of them were only partly carried out: OCT-001 implemented one rare-level rule without comparing alternatives, and OCT-004 tested regularization but not correlated-pair reduction. OCT-009 stays deferred.
+- Step 5: five October reports note the test result. It confirms their conclusions, and none were overturned. The test figures agree across PR #66, PR #68, and the November and October reports.
 
 ## Anomalies and limitations
 
@@ -159,4 +197,4 @@ A status is changed only when approval evidence is found and linked.
 
 ## Completion
 
-Not complete. Steps 1, 3, and 4 are done, except the team decision on Issues #47 and #48. Steps 2 and 5–8 remain.
+Not complete. Steps 1, 3, 4, and 5 are done, except the team decision on Issues #47 and #48 and the final-model wording that waits on Gate 2 approval. Steps 2 and 6–8 remain.
