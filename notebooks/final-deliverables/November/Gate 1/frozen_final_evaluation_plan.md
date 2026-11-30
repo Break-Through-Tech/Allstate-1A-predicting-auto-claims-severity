@@ -1,11 +1,11 @@
 # Frozen Final-Evaluation Plan
 
-**Milestone:** November Gate 1  
-**Issues:** #57, with execution carried forward to #58  
-**Status:** Frozen before protected-test scoring  
-**Frozen date:** 2026-11-16  
-**Primary metric:** Mean absolute error in original `loss` units  
-**Protected-test claims:** 28,248  
+**Milestone:** November Gate 1\
+**Issues:** #57, with execution carried forward to #58\
+**Status:** Frozen before protected-test scoring\
+**Frozen date:** 2026-11-16\
+**Primary metric:** Mean absolute error in original `loss` units\
+**Protected-test claims:** 28,248\
 **Approval:** Pending November Gate 1 review
 
 ## Purpose

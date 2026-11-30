@@ -1,13 +1,13 @@
 # Issue #57: October Handoff and November Plan
 
-**Status:** Ready for review
+**Status:** Merged; independent review approval pending
 
 **Owner(s):** Ragib Nehal and Liam Stapley
 
-**Reviewer:** Pending
+**Reviewer:** Ella Zou (approval pending)
 
-**Artifact version:** Working tree based on commit
-`4c50ff47c76da18882b113bf3e00a8d311e2e633`; final commit pending
+**Artifact version:** Branch `rn-issue-57` as merged by PR #67 (based on
+`4c50ff47c76da18882b113bf3e00a8d311e2e633`)
 
 ## Scope
 
@@ -28,6 +28,7 @@ frozen plan after November Gate 1 review and approval.
 | Issue #57 handoff report | `docs/team/november/Gate 1/october_handoff_and_november_plan_report.md` | Maps each issue requirement, subtask, and deliverable to evidence and records remaining approval work. |
 | Frozen final-evaluation plan | `notebooks/final-deliverables/November/Gate 1/frozen_final_evaluation_plan.md` | Freezes the model, inputs, metric, baselines, diagnostics, execution procedure, outputs, and defect policy before test scoring. |
 | Presentation outline | `notebooks/final-deliverables/November/Gate 1/presentation_outline.md` | Defines the presentation story, initial slide scope, and section ownership. |
+| Gate 1 independent review | `notebooks/final-deliverables/November/Gate 1/independent_review.md` | Records the reviewer, review findings and their resolution, and approval status. |
 | October decision record | `notebooks/final-deliverables/October/Gate 4/decision_record.md` | Records the provisional candidate and the October model-selection decision. |
 | October-to-November handoff | `notebooks/final-deliverables/October/Gate 4/november_handoff.md` | Carries forward October artifacts, limitations, deferred work, priorities, and Challenge Advisor questions. |
 | October independent review | `notebooks/final-deliverables/October/Gate 4/independent_review.md` | Records the reproduced validation result, artifact checks, protected-test status, and technical approval. |
@@ -62,11 +63,11 @@ October comparison rules before scoring begins.
 
 | Requirement or subtask | Status | Evidence |
 |---|---|---|
-| Confirm October Gate 4 approval and freeze the provisional CatBoost candidate. | Ready for team approval | The independent technical review approved Gate 4 and found no blocking defect. The decision record identifies the top-75 CatBoost candidate. Full-team handoff approval remains pending. |
+| Confirm October Gate 4 approval and freeze the provisional CatBoost candidate. | Confirmed | The independent technical review approved Gate 4 and found no blocking defect. The decision record identifies the top-75 CatBoost candidate. Gate 1 approval is tracked in the independent review record. |
 | Confirm the saved model, 75-feature list, split manifest, evaluation code, and preprocessing requirements. | Confirmed | The frozen plan records the paths, hashes, feature count, model configuration, and inference contract. The final pipeline supplies reviewed reference evaluation code. |
 | Verify that the protected test partition was not used during model selection. | Confirmed | The October independent review found no test fitting, selection, prediction, or scoring. It also found no saved protected-test metric. The source and manifest were read before validation filtering, so this report describes the test as unused rather than unread. |
 | Carry forward limitations, anomalies, deferred experiments, and Challenge Advisor questions. | Confirmed | The carry-forward register below consolidates the October handoff items and points to their source. |
-| Freeze the final-evaluation procedure, metric, baselines, and diagnostics before opening the test partition. | Complete; approval pending | The frozen final-evaluation plan fixes MAE, both constants, segment thresholds, checks, diagnostics, outputs, and review requirements. It contains no protected-test result. |
+| Freeze the final-evaluation procedure, metric, baselines, and diagnostics before opening the test partition. | Complete | The frozen final-evaluation plan fixes MAE, both constants, segment thresholds, checks, diagnostics, outputs, and review requirements. It contains no protected-test result. |
 | Prohibit tuning or feature selection after viewing final test results unless reviewers confirm a defect. | Confirmed | The final-evaluation plan defines a narrow defect policy and prohibits hyperparameter changes, feature changes, retraining, and result-driven replacement. |
 | Finalize the presentation outline and assign initial sections. | Complete | The outline assigns each section to one or more initial owners and reserves placeholders for independently verified Gate 2 results. |
 
@@ -100,8 +101,8 @@ verified test results.
 
 | Issue #57 deliverable | Status | Evidence |
 |---|---|---|
-| Approved October to November handoff | Ready for review | This report and the October Gate 4 evidence assemble the handoff; formal team approval remains pending. |
-| Frozen final-evaluation plan | Delivered; approval pending | `notebooks/final-deliverables/November/Gate 1/frozen_final_evaluation_plan.md` |
+| Approved October to November handoff | Delivered; review approval pending | This report and the October Gate 4 evidence assemble the handoff. Independent review approval is recorded in `notebooks/final-deliverables/November/Gate 1/independent_review.md` when given. |
+| Frozen final-evaluation plan | Delivered | `notebooks/final-deliverables/November/Gate 1/frozen_final_evaluation_plan.md` |
 | Confirmed final model, configuration, and required artifacts | Delivered | The artifact table and frozen plan record the model, feature list, split, pipeline, preprocessing, hashes, and configuration. |
 | Presentation outline with initial ownership | Delivered | `notebooks/final-deliverables/November/Gate 1/presentation_outline.md` |
 
@@ -160,9 +161,9 @@ No blocking artifact, split, leakage, metric, or reproducibility defect remains
 from the October technical review. The limitations in the carry-forward
 register remain active for final evaluation and presentation claims.
 
-Formal team approval remains outstanding. The report cannot convert the
-independent technical approval into full-team approval, and Issue #57 cannot
-close until the team records that decision.
+Independent approval of the Gate 1 package remains outstanding. Both review
+findings are resolved, and Issue #57 cannot close until the reviewer records
+approval.
 
 The report records October CV and validation evidence only. It contains no
 protected-test score, and no protected-test scoring was performed while
@@ -173,23 +174,27 @@ preparing the November Gate 1 artifacts.
 - [x] The referenced October final pipeline ran from a fresh isolated kernel;
       Issue #57 adds no new executable notebook.
 - [x] Required November Gate 1 outputs were generated and checked.
-- [ ] Issue requirements have been completed; independent review and formal
-      handoff approval remain outstanding.
+- [x] Issue requirements have been completed.
 - [x] Calculated outputs match the recorded source and frozen configuration.
-- [ ] Independent review completed, if required.
+- [ ] Independent review completed, if required. Findings are resolved;
+      approval is pending.
 
-**Reviewed by:** Pending
+**Reviewed by:** Ella Zou (approval pending)
 
-**Review date:** Pending
+**Review date:** Findings raised 2026-11-17; approval pending
 
-**Review notes:** Pending. The reviewer should verify the requirement mapping,
-artifact paths and hashes, protected-test status, presentation ownership, and the
-absence of any unapproved model or feature change.
+**Review notes:** Ella raised two findings on PR #67, and both are resolved.
+PR #69 corrected the feature-experiments wording in the presentation outline.
+PR #68 regenerated the Gate 2 outputs to match the plan's "Planned Gate 2
+Outputs" without changing the model, features, constants, thresholds, or
+metrics. Before merging, the author confirmed that all seven frozen hashes
+match and that every referenced path exists. The full record is in
+`notebooks/final-deliverables/November/Gate 1/independent_review.md`.
 
 ## Completion
 
-The Issue #57 artifact package is ready for independent review. The final model
-and evaluation procedure are frozen, the presentation outline has initial
-owners, and the protected test remains unscored. The remaining work is to
-complete the independent review, record formal November Gate 1 approval and the
-final commit, update the issue checklist, and then close Issue #57.
+Every Issue #57 requirement and deliverable is complete. The final model and
+evaluation procedure are frozen, the presentation outline has initial owners,
+and no protected-test result appears in the Gate 1 artifacts. PR #67 was merged
+with the independent review open so that Gate 2 and Gate 3 work can continue.
+Issue #57 stays open until Ella Zou records her approval; it can then close.

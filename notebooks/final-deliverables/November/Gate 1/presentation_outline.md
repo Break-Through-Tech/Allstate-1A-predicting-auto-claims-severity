@@ -1,9 +1,9 @@
 # Final Presentation Outline and Initial Ownership
 
-**Milestone:** November Gate 1 — October Handoff and Final Evaluation Plan  
-**Issue:** #57 — October handoff and November plan  
-**Status:** Initial outline finalized for presentation development  
-**Source:** Team presentation hook and outline assignment in Google Docs  
+**Milestone:** November Gate 1 — October Handoff and Final Evaluation Plan\
+**Issue:** #57 — October handoff and November plan\
+**Status:** Initial outline finalized for presentation development\
+**Source:** Team presentation hook and outline assignment in Google Docs\
 **Source reviewed:** 2026-11-16
 
 ## Purpose
@@ -38,7 +38,7 @@ methods including HistGradientBoosting, XGBoost, and CatBoost. The analysis also
 examined which anonymous predictors were statistically useful and how model
 performance changed for especially high-loss claims.
 
-**Hook owner:** Liam Stapley  
+**Hook owner:** Liam Stapley\
 **Target delivery time:** No more than 90 seconds
 
 ## Initial Slide Plan
