@@ -40,7 +40,7 @@ Replace `<your-folder>` and check `csv_path.exists()` before loading. Do not cop
 
 ## Coding Style & Naming Conventions
 
-Use four spaces for Python indentation, `snake_case` for variables and notebook filenames, and descriptive Markdown headings. Explain each analysis near its code. Name notebooks by milestone and task, such as `notebooks/October/task_2_baseline.ipynb`. Keep generated reports, checkpoints, virtual environments, and derived datasets out of commits. No formatter or linter is configured; use PEP 8 style.
+Use four spaces for Python indentation, `snake_case` for variables and notebook filenames, and descriptive Markdown headings. Explain each analysis near its code. Name notebooks by milestone and task, such as `notebooks/final-deliverables/October/Gate 2/constant_baselines.ipynb`. Keep generated reports, checkpoints, virtual environments, and derived datasets out of commits. No formatter or linter is configured; use PEP 8 style.
 
 ## Issue Reports & Reviews
 

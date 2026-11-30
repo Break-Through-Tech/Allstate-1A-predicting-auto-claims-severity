@@ -81,7 +81,7 @@ The protected test partition remains outside the model-selection process and has
 | Final validation predictions | `notebooks/liam-stapley/model_experiment_outputs/final_catboost_validation_predictions.csv` | Preserves row-level predictions from the final fitted model. |
 | Selected features | `notebooks/liam-stapley/model_experiment_outputs/final_catboost_features.csv` | Records the 75 predictors required by the final model. |
 | Final fitted model | `notebooks/liam-stapley/model_experiment_outputs/final_top75_catboost_model.cbm` | Serialized fitted CatBoost model for reuse without retraining. |
-| Final model comparison notebook | `notebooks/final-deliverables/October/Gate 3/final_model_comparison.ipynb` | Consolidates the strongest results from all major tested model families. |
+| Final model comparison notebook | `notebooks/final-deliverables/October/Gate 3/controlled_model_comparison/final_model_comparison.ipynb` | Consolidates the strongest results from all major tested model families. |
 | Final comparison outputs | `notebooks/final-deliverables/October/Gate 3/final_model_comparison_results/` | Stores the final overall, tail, and stability comparison tables. |
 | Final model pipeline | `notebooks/final-deliverables/October/Gate 3/final_model_pipeline.ipynb` | Loads the frozen inputs, selected features, and saved CatBoost model and reproduces validation predictions without retraining. |
 | Final pipeline outputs | `notebooks/final-deliverables/October/Gate 3/final_model_pipeline_results/` | Stores reproduced predictions and the final pipeline receipt. |

@@ -16,7 +16,7 @@ Reproduce the Gate 1 source profile from the frozen Allstate source and configur
 
 | Artifact | Location | Purpose |
 |---|---|---|
-| Issue #18 notebook | [ragib_nehal_task_9.ipynb](../../../../notebooks/ragib-nehal/ragib_nehal_task_9.ipynb) | Reproducible source verification, profiling, EDA checks, anomaly triage, and evidence publication workflow. |
+| Issue #18 notebook | [ragib_nehal_task_9.ipynb](../../../../notebooks/ragib-nehal/sep-notebooks/ragib_nehal_task_9.ipynb) | Reproducible source verification, profiling, EDA checks, anomaly triage, and evidence publication workflow. |
 | Run manifest | [run_manifest.json](../../../../notebooks/final-deliverables/September/Gate%203/data_quality_evidence/run_manifest.json) | Records the frozen source identity, runtime versions, artifact inventory, row counts, schemas, and SHA-256 hashes. |
 | Reproduced source profile | [source_profile.csv](../../../../notebooks/final-deliverables/September/Gate%203/data_quality_evidence/source_profile.csv) | Exact 132-field reproduction of the frozen Gate 1 profile. |
 | Validation results | [validation_results.csv](../../../../notebooks/final-deliverables/September/Gate%203/data_quality_evidence/validation_results.csv) | Consolidates 28 source, schema, role, profile, integrity, and blocking-resolution checks. |

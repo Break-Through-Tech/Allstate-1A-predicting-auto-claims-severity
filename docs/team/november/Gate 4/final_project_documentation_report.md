@@ -154,11 +154,18 @@ Every September and October issue except #47 and #48 is closed, but 13 reports s
 
 On this machine, a user-level `python3` Jupyter kernel shadowed the venv's kernel and could not import numpy. The README now tells readers to use the `.venv` kernel. No November reproduction guide was added; Issue #62 can decide whether it needs one after PR #68 merges.
 
-### 8. Final check
+### 8. Final check (done on this branch, except the independent review)
 
-- Run a link check on every Markdown file (each relative path must exist).
-- Run `git diff --check` and leave a clean tree.
-- Get the review from a teammate who is not the author, and record it here.
+- **Link check:** every relative link in the 73 tracked Markdown files resolves (119 links). Two September reports linked to `ragib_nehal_task_9.ipynb` and `ragib_nehal_task_10.ipynb` at their paths before the move to `sep-notebooks/`; both are fixed.
+- **Path check:** repository paths written as code spans were also checked. Three were stale and are fixed:
+  - the September continuous-analysis notebook, which moved from `notebooks/liam-stapley/` to `September/Gate 2/`
+  - the October final model comparison notebook, which is in `Gate 3/controlled_model_comparison/`
+  - the notebook-naming example in `AGENTS.md`
+
+  The remaining missing paths are expected. They are November files on the unmerged PRs #66, #67, and #68 (step 2), outputs planned by Issues #62 and #63, or records of paths that have since moved.
+- **Whitespace:** `git -c core.whitespace=cr-at-eol diff --check origin/main...HEAD` passes. Without `cr-at-eol`, it reports only the line endings of existing CRLF files.
+- **Other checks:** all 78 tests pass, and the branch diff contains no personal paths or credentials.
+- **Independent review:** pending. A teammate who is not the author needs to review this branch and record the result below.
 
 ## Final artifacts
 
@@ -194,6 +201,7 @@ A status is changed only when approval evidence is found and linked.
 - Step 5: five October reports note the test result. It confirms their conclusions, and none were overturned. The test figures agree across PR #66, PR #68, and the November and October reports.
 - Step 6: the project README now describes the final project instead of the template, and three folder READMEs explain the layout.
 - Step 7: the baselines, the October pipeline, the November evaluation, and the #46 error analysis all reproduced from a clean clone in Python 3.14. The requirements now install on 3.14, and all 78 tests pass.
+- Step 8: all 119 relative links in 73 Markdown files resolve after five stale paths were fixed. The whitespace check and the tests pass.
 
 ## Anomalies and limitations
 
@@ -204,11 +212,11 @@ A status is changed only when approval evidence is found and linked.
 
 ## Verification
 
-- [ ] Every September, October, and November report has an accurate status, reviewer, and commit, or a recorded reason.
-- [ ] Handoff items are completed, deferred, or recorded as open.
-- [ ] The README files describe the final workflow.
+- [x] Every September, October, and November report has an accurate status, reviewer, and commit, or a recorded reason.
+- [x] Handoff items are completed, deferred, or recorded as open.
+- [x] The README files describe the final workflow.
 - [x] Reproduction instructions were followed from a clean clone.
-- [ ] The link check passes.
+- [x] The link check passes.
 - [ ] Independent review completed.
 
 **Reviewed by:** Pending
@@ -219,4 +227,4 @@ A status is changed only when approval evidence is found and linked.
 
 ## Completion
 
-Not complete. Steps 1 and 3–7 are done, except the team decision on Issues #47 and #48 and the wording that waits on Gate 2 approval. Steps 2 and 8 remain.
+Not complete. Steps 1 and 3–8 are done, except the team decision on Issues #47 and #48, the wording that waits on Gate 2 approval, and the independent review. Step 2 waits for PRs #67, #68, and #66 to merge.
