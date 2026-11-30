@@ -1,0 +1,10 @@
+loss_segment,model,claims,mae,mean_signed_error,median_absolute_error,underprediction_count,underprediction_rate,max_absolute_error,max_observed_loss
+ordinary_loss,final_top75_catboost,25424,870.3834139102381,12.381222176079461,608.2827477067106,11740,0.4617684078036501,11945.48136599337,6401.44
+ordinary_loss,training_mean_constant,25424,1446.2446440888816,,,,,,
+ordinary_loss,training_median_constant,25424,1169.118975377596,,,,,,
+high_loss,final_top75_catboost,2559,2982.064534999498,-2632.147787297014,2723.029979789762,2224,0.8690894880812817,11831.23185786139,13999.86
+high_loss,training_mean_constant,2559,5676.22485655832,,,,,,
+high_loss,training_median_constant,2559,6599.675111371629,,,,,,
+highest_loss,final_top75_catboost,265,9386.395303072275,-9320.517491704217,8039.036184012595,259,0.9773584905660377,63525.315143175634,79623.52
+highest_loss,training_mean_constant,265,15730.854613111222,,,,,,
+highest_loss,training_median_constant,265,16654.30486792453,,,,,,

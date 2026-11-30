@@ -1,10 +1,10 @@
 # Issue #57: October Handoff and November Plan
 
-**Status:** Merged; independent review approval pending
+**Status:** Merged; independent review approved 2026-11-30
 
 **Owner(s):** Ragib Nehal and Liam Stapley
 
-**Reviewer:** Ella Zou (approval pending)
+**Reviewer:** Ella Zou (approved 2026-11-30)
 
 **Artifact version:** Branch `rn-issue-57` as merged by PR #67 (based on
 `4c50ff47c76da18882b113bf3e00a8d311e2e633`)
@@ -101,7 +101,7 @@ verified test results.
 
 | Issue #57 deliverable | Status | Evidence |
 |---|---|---|
-| Approved October to November handoff | Delivered; review approval pending | This report and the October Gate 4 evidence assemble the handoff. Independent review approval is recorded in `notebooks/final-deliverables/November/Gate 1/independent_review.md` when given. |
+| Approved October to November handoff | Delivered; review approved 2026-11-30 | This report and the October Gate 4 evidence assemble the handoff. Independent review approval is recorded in `notebooks/final-deliverables/November/Gate 1/independent_review.md`. |
 | Frozen final-evaluation plan | Delivered | `notebooks/final-deliverables/November/Gate 1/frozen_final_evaluation_plan.md` |
 | Confirmed final model, configuration, and required artifacts | Delivered | The artifact table and frozen plan record the model, feature list, split, pipeline, preprocessing, hashes, and configuration. |
 | Presentation outline with initial ownership | Delivered | `notebooks/final-deliverables/November/Gate 1/presentation_outline.md` |
@@ -161,9 +161,10 @@ No blocking artifact, split, leakage, metric, or reproducibility defect remains
 from the October technical review. The limitations in the carry-forward
 register remain active for final evaluation and presentation claims.
 
-Independent approval of the Gate 1 package remains outstanding. Both review
-findings are resolved, and Issue #57 cannot close until the reviewer records
-approval.
+Ella Zou approved the Gate 1 package on 2026-11-30 after both review findings
+were resolved. Her review notes one process deviation: the protected test was
+scored on 2026-11-16, with Challenge Advisor approval, before this approval was
+recorded. The plan, model, and features were frozen before scoring.
 
 The report records October CV and validation evidence only. It contains no
 protected-test score, and no protected-test scoring was performed while
@@ -176,12 +177,12 @@ preparing the November Gate 1 artifacts.
 - [x] Required November Gate 1 outputs were generated and checked.
 - [x] Issue requirements have been completed.
 - [x] Calculated outputs match the recorded source and frozen configuration.
-- [ ] Independent review completed, if required. Findings are resolved;
-      approval is pending.
+- [x] Independent review completed, if required. Findings are resolved, and
+      Ella Zou approved on 2026-11-30.
 
-**Reviewed by:** Ella Zou (approval pending)
+**Reviewed by:** Ella Zou
 
-**Review date:** Findings raised 2026-11-17; approval pending
+**Review date:** Findings raised 2026-11-17; approved 2026-11-30
 
 **Review notes:** Ella raised two findings on PR #67, and both are resolved.
 PR #69 corrected the feature-experiments wording in the presentation outline.
@@ -196,5 +197,5 @@ match and that every referenced path exists. The full record is in
 Every Issue #57 requirement and deliverable is complete. The final model and
 evaluation procedure are frozen, the presentation outline has initial owners,
 and no protected-test result appears in the Gate 1 artifacts. PR #67 was merged
-with the independent review open so that Gate 2 and Gate 3 work can continue.
-Issue #57 stays open until Ella Zou records her approval; it can then close.
+with the independent review open so that Gate 2 and Gate 3 work could continue.
+Ella Zou recorded her approval on 2026-11-30, so Issue #57 can close.

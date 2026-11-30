@@ -1,0 +1,4 @@
+model,role,claims,test_mae,catboost_absolute_improvement,catboost_percent_improvement
+final_top75_catboost,frozen final model,28248,1141.5719985709347,0.0,0.0
+training_mean_constant,required baseline,28248,1963.4473134991129,821.8753149281781,41.85879138582495
+training_median_constant,comparator,28248,1806.3452361229115,664.7732375519768,36.802114250254135
