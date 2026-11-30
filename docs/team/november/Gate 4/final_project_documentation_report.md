@@ -33,37 +33,32 @@ Issue #61 does not cover building the final-deliverables index or the artifact b
 - PR #66 adds `docs/team/november-execution/Gate 3/presentation_content.md`. Move it to `docs/team/november/Gate 3/presentation_content.md` and remove the empty `november-execution` folder. Do this on the PR #66 branch before it merges, or in a follow-up commit afterwards.
 - After PR #68 merges, update `docs/team/november/Gate 2/final_evaluation_report.md` so it references the merged commit instead of branch `jonathan`.
 
-### 3. Issue-report status audit (September and October)
+### 3. Issue-report status audit (done on this branch)
 
-Every September and October issue except #47 and #48 is closed, but many reports still show a pending status, reviewer, or commit:
+Every September and October issue except #47 and #48 is closed, but 13 reports still showed a pending status, reviewer, or commit. For each one, the approval evidence was looked up in the issue comments, the PR reviews, and the gate review files (the September Gate 2 registers, `gate3_signoff.csv`, the October approval records, and `October/Gate 4/independent_review.md`). Each report now has a "Status audit (Issue #61, 2026-11-30)" section that links the evidence. A status was changed to approved only where an approval is recorded. Otherwise the report says what is missing.
 
-| Report | Current status |
-|---|---|
-| `docs/team/september/Gate 1/task_1_report.md` | Ready for verification; reviewer, hash, and run pending |
-| `docs/team/september/Gate 1/task_2_report.md` | Ready for verification; reviewer and commit pending |
-| `docs/team/september/Gate 2/categorical_analysis_report.md` | Reviewed; artifact commit pending |
-| `docs/team/september/Gate 2/findings_and_review_report.md` | Gate 2 approval pending |
-| `docs/team/september/Gate 2/target_analysis_report.md` | Ready for final verification |
-| `docs/team/september/Gate 3/reproducibility_and_october_readiness_report.md` | Final team sign-off pending |
-| `docs/team/october/Gate 1/preprocessing_and_experiment_plan_report.md` | Full-team approval pending |
-| `docs/team/october/Gate 1/september_handoff_and_modeling_contract_report.md` | Ready for team review |
-| `docs/team/october/Gate 1/split_design_report.md` | Ready for review; reviewer pending |
-| `docs/team/october/Gate 1/split_design_decision.md` | Approved, but the thresholds and stopping rule are still marked "pending review" |
-| `docs/team/october/Gate 1/october_decision_record.md` | OCT-001 to OCT-007 owners and outcomes are TBD |
-| `docs/team/october/Gate 3/controllled_model_comparison_report.md` | Final-extension reviewer pending |
-| `docs/team/october/Gate 3/feature_experiments_report.md` | Mia Chavez's review pending |
+| Report | Audited status | Evidence |
+|---|---|---|
+| `september/Gate 1/task_1_report.md` (#7) | Closed without a recorded review | Coach feedback; PR #23 approval predates the report; Gate 1 outputs reproduced in the frozen run reviewed under #14 |
+| `september/Gate 1/task_2_report.md` (#8) | Closed without a recorded review | PR #24 approval predates the revision; outputs reproduced in the frozen run |
+| `september/Gate 2/categorical_analysis_report.md` (#16) | Approved (Liam Stapley, 2026-10-04) | `independent_review_register.csv`, `method_approvals.csv` |
+| `september/Gate 2/findings_and_review_report.md` (#11) | Approved (Liam Stapley, 2026-10-04) | Both Gate 2 registers; all six methods approved |
+| `september/Gate 2/target_analysis_report.md` (#10) | Approved (Liam Stapley, 2026-10-04) | Both Gate 2 registers |
+| `september/Gate 3/reproducibility_and_october_readiness_report.md` (#14) | Independent review complete; no team sign-off recorded | Ragib Nehal's #14 review; `gate3_signoff.csv` still `pending` |
+| `october/Gate 1/preprocessing_and_experiment_plan_report.md` (#42) | Independent review complete; no full-team approval recorded | Ragib Nehal's #42 review; `gate1_approval_record.md` |
+| `october/Gate 1/september_handoff_and_modeling_contract_report.md` (#40) | One team approval recorded | Ragib Nehal's #40 approval |
+| `october/Gate 1/split_design_report.md` (#41) | Approved (Liam Stapley, 2026-10-17) | PR #49 review; #41 closing comment |
+| `october/Gate 1/split_design_decision.md` (#41) | Thresholds and stopping rule relabeled as approved | PR #49 review |
+| `october/Gate 1/october_decision_record.md` (#40) | "TBD" owners replaced by the issue and PR that handled each item | PRs #52, #54, #55, #56 |
+| `october/Gate 3/controlled_model_comparison_report.md` (#45) | Approved (original 2026-11-03; extension 2026-11-10) | Ragib Nehal's #45 review; `October/Gate 4/independent_review.md` |
+| `october/Gate 3/feature_experiments_report.md` (#46) | Independent review approved (Liam Stapley); Gate 3 team approval not recorded | PR #56 review; the review files he mentions were not committed |
 
-For each report:
-1. Find the approval evidence in the issue comments, PR reviews, or the gate's independent-review file.
-2. If the evidence exists, update the status, reviewer, date, and commit, and link the evidence.
-3. If no approval was recorded, do **not** mark the report complete. Record "Closed without a recorded review" and list the item under unresolved items in this report.
-
-Also fix the misspelled file name `controllled_model_comparison_report.md` after checking every link to it.
+`controllled_model_comparison_report.md` was renamed to `controlled_model_comparison_report.md`. No other file linked to it.
 
 ### 4. Handoffs and decision records
 
 - `notebooks/final-deliverables/September/Gate 4/october_modeling_handoff.md` and `notebooks/final-deliverables/October/Gate 4/november_handoff.md`: confirm that each carried-forward item is completed, explicitly deferred, or still open, and link the issue or report that settled it.
-- `october_decision_record.md`: fill in the OCT-001 to OCT-007 outcomes from the October Gate 3 reports and the experiment register.
+- `october_decision_record.md`: step 3 recorded where each OCT item was handled; add the outcome of OCT-001 to OCT-007 from the October Gate 3 reports and the experiment register.
 - September Gate 4 and October Gate 4 have no reports in `docs/team/`; their records are in `notebooks/final-deliverables/<Month>/Gate 4/`. Add short `docs/team/september/Gate 4/` and `docs/team/october/Gate 4/` reports that link to those records.
 - October Gate 4 (Issues #47 and #48) is still open. Confirm with the team whether the two issues can close, and record the decision.
 
@@ -127,9 +122,11 @@ A status is changed only when approval evidence is found and linked.
 
 ## Results
 
-To be completed as the plan steps finish.
+- Step 3: 13 September and October reports were audited. Five now show a recorded approval, one decision record and one split decision were corrected, and six record which approval is missing (see the step 3 table).
 
 ## Anomalies and limitations
+
+- Several September and October gates closed without the full-team approvals their issues required (#7, #8, #14, #40, #42, #46). The audit records this; it does not add approvals after the fact.
 
 - The November Gate 2 and Gate 3 reports depend on PRs #66, #67, and #68, which have not merged. Their paths and commits will change when they merge.
 - `ydata-profiling` blocks `pip install -r requirements.txt` on Python 3.14.
@@ -151,4 +148,4 @@ To be completed as the plan steps finish.
 
 ## Completion
 
-Not complete. Steps 1 and the report files are done; steps 2–8 remain.
+Not complete. Steps 1 and 3 are done; steps 2 and 4–8 remain.

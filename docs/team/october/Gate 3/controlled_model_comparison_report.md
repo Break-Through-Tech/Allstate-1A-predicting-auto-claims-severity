@@ -1,15 +1,28 @@
 # Issue #45: Controlled Model Comparison
 
-**Status:** Ready for final review
+**Status:** Approved (original review 2026-11-03; extension review 2026-11-10)
 
 **Original Author/Owner:** Junaid Pathan  
 **Extended Modeling:** Liam Stapley  
 **Original Reviewer:** Ragib Nehal  
-**Final Extension Reviewer:** Pending
+**Final Extension Reviewers:** Ragib Nehal, Jonathan Deng
 
 **Original artifact version:** Workflow Run `OCT-JP-MODEL-COMPARISON-001`; review rerun from commit `7c5ba0c`; merged in PR #55 as commit `87c736e`
 
 ---
+
+## Status audit (Issue #61, 2026-11-30)
+
+Issue #45 was closed on 2026-11-10. The original Ridge/HGB comparison was
+approved by Ragib Nehal on [2026-11-03](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/45#issuecomment-6615611589)
+([PR #55 review](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/pull/55#issuecomment-6615110001)). The CatBoost/XGBoost
+extension was verified by Ragib Nehal and Jonathan Deng on 2026-11-10 in
+[`October/Gate 4/independent_review.md`](../../../../notebooks/final-deliverables/October/Gate%204/independent_review.md). Ragib
+Nehal's commit `68031da` also added the 11 extended runs to the experiment
+register; the modeling itself was done by Liam Stapley. Ella Zou approved the
+October Gate 4 bundle on Issue #47 on
+[2026-11-16](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/47#issuecomment-6903638520). This file was renamed from
+`controllled_model_comparison_report.md` during this audit.
 
 ## Scope
 
@@ -367,19 +380,19 @@ The original review therefore remains valid for the Ridge/HGB portion of Issue #
 
 Before closing Issue #45, an independent reviewer should confirm:
 
-- [ ] Final CatBoost `.cbm` model loads successfully.
-- [ ] Final feature list contains 75 unique predictors.
-- [ ] Final pipeline contains exactly 28,248 validation claims.
-- [ ] Saved final validation predictions reproduce the reported validation MAE.
-- [ ] Final five-fold CV result is 1,153.58 with CV SD 7.19.
-- [ ] Final comparison tables match the saved experiment artifacts.
-- [ ] Tail-support counts remain 25,422 / 2,547 / 279.
-- [ ] No test predictions or test metrics were produced.
-- [ ] Final pipeline executes from a fresh kernel.
+- [x] Final CatBoost `.cbm` model loads successfully.
+- [x] Final feature list contains 75 unique predictors.
+- [x] Final pipeline contains exactly 28,248 validation claims.
+- [x] Saved final validation predictions reproduce the reported validation MAE.
+- [x] Final five-fold CV result is 1,153.58 with CV SD 7.19.
+- [x] Final comparison tables match the saved experiment artifacts.
+- [x] Tail-support counts remain 25,422 / 2,547 / 279.
+- [x] No test predictions or test metrics were produced.
+- [x] Final pipeline executes from a fresh kernel.
 
-**Final extension reviewed by:** Pending  
-**Review date:** Pending  
-**Review notes:** Pending
+**Final extension reviewed by:** Ragib Nehal, Jonathan Deng\
+**Review date:** 2026-11-10\
+**Review notes:** Recorded in [`October/Gate 4/independent_review.md`](../../../../notebooks/final-deliverables/October/Gate%204/independent_review.md) against commit `164653a`. Validation MAE `1136.341877632517` reproduced on 28,248 claims (maximum prediction difference `3.64e-12`); the CV result, 75-feature list and tail supports matched the saved artifacts; no protected-test predictions or metrics were found. Validation-based permutation/SHAP ranking and unavailable historical XGBoost/SHAP versions are documented limitations, not blocking discrepancies.
 
 ---
 
@@ -400,9 +413,9 @@ Before closing Issue #45, an independent reviewer should confirm:
 - [x] Final selected feature list saved.
 - [x] Final model comparison produced.
 - [x] Protected test partition remains unused.
-- [ ] Final CatBoost pipeline reproduced from a fresh kernel.
-- [ ] Final CatBoost extension independently verified.
-- [ ] Extended CatBoost/XGBoost experiments added to the experiment register.
+- [x] Final CatBoost pipeline reproduced from a fresh kernel.
+- [x] Final CatBoost extension independently verified.
+- [x] Extended CatBoost/XGBoost experiments added to the experiment register.
 
 ---
 

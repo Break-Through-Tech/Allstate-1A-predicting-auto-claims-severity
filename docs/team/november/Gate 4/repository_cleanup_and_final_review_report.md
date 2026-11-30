@@ -26,7 +26,7 @@ To complete. Historical experiments and negative results needed for traceability
 ## Results
 
 To complete:
-- renamed or relabeled items (for example `controllled_model_comparison_report.md` and the `november-execution` folders)
+- renamed or relabeled items (for example the `november-execution` folders; `controllled_model_comparison_report.md` was already renamed under Issue #61)
 - the run status of each canonical notebook
 - confirmation that the Gate 2 output hashes still match `final_evaluation_receipt.json`
 - the GitHub Projects board update

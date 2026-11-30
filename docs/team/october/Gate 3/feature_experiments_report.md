@@ -1,12 +1,28 @@
 # Issue #46: Feature Experiments Report
 
-**Status:** Ready for independent review
+**Status:** Independent review approved (Liam Stapley, 2026-11-08); Gate 3 team approval not recorded
 
 **Owner:** Ragib Nehal
 
-**Reviewer:** Mia Chavez (pending)
+**Reviewer:** Liam Stapley (Mia Chavez was assigned; no review from her was recorded)
 
 **Artifact version:** Workflow Run `OCT-RN-FEATURE-REVIEW-001`; notebook code commit `b22c13bdb56c939225000bf820ab8642f99a5726`; exact file hashes in `notebooks/ragib-nehal/oct-notebooks/feature-experiments-review/receipt/artifact_manifest.csv`
+
+## Status audit (Issue #61, 2026-11-30)
+
+Issue #46 was closed on 2026-11-08. Liam Stapley approved [PR #56](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/pull/56)
+on 2026-11-08 for commit `c089482`, after verifying the hashes, manifest,
+validation IDs, test exclusion, validation MAEs, retained E02 configuration and
+the verification script, and rerunning the error analysis from a fresh kernel.
+PR #56 was merged as `48e3ed8`.
+
+His review says the results were recorded in
+[`review_checklist.md`](../../../../notebooks/ragib-nehal/oct-notebooks/feature-experiments-review/review/review_checklist.md) and
+[`gate3_approval_record.md`](../../../../notebooks/ragib-nehal/oct-notebooks/feature-experiments-review/review/gate3_approval_record.md), but those updates
+were never committed: both files still show "Pending" on `main`. The Gate 3
+team approval table is therefore not recorded, although the
+[closing comment](https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity/issues/46#issuecomment-6719679796) describes Gate 3 as
+complete. The "Reviewed by" and "Review date" fields below were not filled in.
 
 ## Scope
 
