@@ -4,7 +4,7 @@
 
 **Owner(s):** Ragib Nehal
 
-**Reviewer:** Pending
+**Reviewer:** Junaid Pathan (review pending)
 
 **Artifact version:** branch `ragib/issue-61`; final commit pending
 
@@ -165,7 +165,7 @@ On this machine, a user-level `python3` Jupyter kernel shadowed the venv's kerne
   The remaining missing paths are expected. They are November files on the unmerged PRs #66, #67, and #68 (step 2), outputs planned by Issues #62 and #63, or records of paths that have since moved.
 - **Whitespace:** `git -c core.whitespace=cr-at-eol diff --check origin/main...HEAD` passes. Without `cr-at-eol`, it reports only the line endings of existing CRLF files.
 - **Other checks:** all 78 tests pass, and the branch diff contains no personal paths or credentials.
-- **Independent review:** pending. A teammate who is not the author needs to review this branch and record the result below.
+- **Independent review:** assigned to Junaid Pathan; pending. The result will be recorded below.
 
 ## Final artifacts
 
@@ -219,7 +219,7 @@ A status is changed only when approval evidence is found and linked.
 - [x] The link check passes.
 - [ ] Independent review completed.
 
-**Reviewed by:** Pending
+**Reviewed by:** Junaid Pathan
 
 **Review date:** Pending
 
