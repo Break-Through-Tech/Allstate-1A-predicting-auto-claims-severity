@@ -201,7 +201,6 @@ A status is changed only when approval evidence is found and linked.
 - Issues #47 and #48 are open without six approvals each (see the October Gate 4 report).
 - The rerun used newer numpy and pandas than the recorded runs, because `requirements.txt` pins only scikit-learn and catboost. Results matched, but a later release could differ.
 - The November Gate 2 and Gate 3 reports depend on PRs #66, #67, and #68, which have not merged. Their paths and commits will change when they merge.
-- `ragib_nehal_task_1.ipynb` imports `ydata-profiling`, which is no longer in `requirements.txt`. That notebook is individual exploratory work, not a final deliverable.
 
 ## Verification
 
