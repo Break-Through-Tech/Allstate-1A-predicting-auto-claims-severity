@@ -27,8 +27,8 @@ All paths below are on branch `jonathan` until PR #68 merges.
 | Check log | `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/final_evaluation_checks.csv` | 53 recorded checks (49 required), each with expected and observed values. |
 | Run receipt | `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/final_evaluation_receipt.json` | Commit, clean-tree flag, run time, library versions, input hashes, metrics, and output hashes. |
 | Results summary | `notebooks/final-deliverables/November/Gate 2/final_evaluation_results/final_evaluation_summary.md` | Plain-language summary written by the notebook, including the October comparison and reporting limits. |
-| Independent review | `notebooks/final-deliverables/November/Gate 2/independent_review.md` | Ella Zou's reproduction of the critical metrics (PR #66). |
-| Verification script | `notebooks/final-deliverables/November/Gate 2/verification/reproduce_final_test_evaluation.py` | Independent reproduction script used by the review (PR #66). |
+| Independent review | `notebooks/final-deliverables/November/Gate 2/independent_review.md` | Ella Zou's reproduction of the critical metrics, moved into PR #68 from PR #66. |
+| Verification script | `notebooks/final-deliverables/November/Gate 2/verification/reproduce_final_test_evaluation.py` | Independent reproduction script used by the review, moved into PR #68 from PR #66. |
 
 ## Method
 
@@ -73,21 +73,21 @@ Source: `final_evaluation_summary.csv`, `final_tail_diagnostics.csv`, and `final
 ## Verification
 
 - [x] Final notebook runs from a fresh kernel. It was run twice on a clean tree, and every output except the receipt's run time was byte-identical.
-- [x] Required outputs were generated and checked (all plan outputs except `independent_review.md`, which is in PR #66).
+- [x] Required outputs were generated and checked (all plan outputs, including `independent_review.md`, are in PR #68).
 - [ ] Issue requirements have been completed (pending Gate 2 approval).
 - [x] Calculated outputs match the recorded source and configuration (all 49 required checks pass).
-- [ ] Independent review completed, if required. Ella Zou reproduced every metric at `ffdcb78` (25/25 checks). The updated script passes 36/36 against `6504eed`, but Ella has not yet re-verified it herself.
+- [ ] Independent review completed, if required. Ella Zou reproduced every metric at `ffdcb78` (25/25 checks). As an author-side check, the updated script passes 36/36 against `6504eed`; Ella has not yet re-verified it herself.
 
 **Reviewed by:** Ella Zou (first execution); re-verification pending
 
 **Review date:** 2026-11-17 (first execution)
 
-**Review notes:** All metrics reproduced at `ffdcb78`. The review listed five differences from the plan's output layout, and `6504eed` addresses them. Approval is pending her re-verification and the Gate 1 approval in PR #67.
+**Review notes:** All metrics reproduced at `ffdcb78`. The review listed five differences from the plan's output layout, and `6504eed` addresses them. Approval is pending her re-verification and the Gate 1 approval (PR #67 is merged; approval is still pending).
 
 ## Completion
 
 The issue is not complete. Outstanding:
-- Approve and merge PR #67 (Gate 1).
+- Record Gate 1 approval (PR #67 is merged).
 - Get Jonathan's confirmation of the `6504eed` notebook changes.
 - Get Ella's re-verification and recorded Gate 2 decision.
-- Merge PR #68, then PR #66.
+- Merge PR #68, then remove the duplicate Gate 2 review files from PR #66.
