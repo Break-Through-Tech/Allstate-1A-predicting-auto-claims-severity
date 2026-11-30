@@ -16,7 +16,7 @@ python -m pip install jupyterlab
 python -m jupyter lab notebooks
 ```
 
-Use Python 3.14; `requirements.txt` pins scikit-learn and catboost to the versions used for the final results, and scikit-learn 1.6.1 does not install on Python 3.15. Add any other package your notebook imports. `ydata-profiling` is kept in `requirements-profiling.txt` because it does not install on Python 3.14. There is no build command. Run notebooks from top to bottom before sharing them.
+Use Python 3.14; `requirements.txt` pins scikit-learn and catboost to the versions used for the final results, and scikit-learn 1.6.1 does not install on Python 3.15. Add any other package your notebook imports. There is no build command. Run notebooks from top to bottom before sharing them.
 
 ## Google Colab and Drive Paths
 

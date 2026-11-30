@@ -135,7 +135,7 @@ Every September and October issue except #47 and #48 is closed, but 13 reports s
 
 ### 7. Reproduction instructions (done on this branch)
 
-- `ydata-profiling` moved from `requirements.txt` to a new optional `requirements-profiling.txt`. It does not install on Python 3.14, and only `notebooks/ragib-nehal/sep-notebooks/ragib_nehal_task_1.ipynb` uses it. A dry-run install on Python 3.12 resolved.
+- `ydata-profiling` was removed from `requirements.txt`. It does not install on Python 3.14, and its only user was an individual September notebook (`notebooks/ragib-nehal/sep-notebooks/ragib_nehal_task_1.ipynb`) that is not part of the final deliverables.
 - The README and `AGENTS.md` setup now name Python 3.14. On Python 3.15 the install fails because scikit-learn 1.6.1 has no 3.15 wheel.
 - `AGENTS.md` no longer says that `requirements.txt` is empty or that there is no test directory. It now gives the test command and the `final-deliverables` layout, and drops the reference to `notebooks/EDA-Design.md`, which does not exist.
 - `reproducing_results.md` has Ella Zou's three suggestions from Issue #47: "does not use" instead of "does not access", the baseline notebook path, and the expected validation MAE of 1,136.34. It also has the setup commands and a record of this rerun.
@@ -176,7 +176,6 @@ On this machine, a user-level `python3` Jupyter kernel shadowed the venv's kerne
 | September Gate 4 report | `docs/team/september/Gate 4/completion_and_handoff_report.md` | Approvals and deferred-item outcomes for Issues #13 and #22. |
 | October Gate 4 report | `docs/team/october/Gate 4/completion_and_handoff_report.md` | Approvals and carried-forward items for Issues #47 and #48. |
 | Project README | `README.md` | Problem, results, data, method, limitations, setup, and team. |
-| Optional requirements | `requirements-profiling.txt` | `ydata-profiling` for the September profile, outside the Python 3.14 environment. |
 | Folder READMEs | `notebooks/final-deliverables/README.md`, `docs/team/README.md`, `docs/coach/README.md` | What each folder holds and where to start. |
 
 ## Method
@@ -202,7 +201,7 @@ A status is changed only when approval evidence is found and linked.
 - Issues #47 and #48 are open without six approvals each (see the October Gate 4 report).
 - The rerun used newer numpy and pandas than the recorded runs, because `requirements.txt` pins only scikit-learn and catboost. Results matched, but a later release could differ.
 - The November Gate 2 and Gate 3 reports depend on PRs #66, #67, and #68, which have not merged. Their paths and commits will change when they merge.
-- `ydata-profiling` needs a separate Python 3.12 environment (`requirements-profiling.txt`).
+- `ragib_nehal_task_1.ipynb` imports `ydata-profiling`, which is no longer in `requirements.txt`. That notebook is individual exploratory work, not a final deliverable.
 
 ## Verification
 

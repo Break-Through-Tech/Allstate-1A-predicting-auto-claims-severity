@@ -96,8 +96,6 @@ In Jupyter, use the kernel from `.venv`. If a notebook cannot import `numpy` or 
 
 To reproduce the October validation result, follow [`reproducing_results.md`](notebooks/final-deliverables/October/Gate%204/reproducing_results.md). The final model file is `notebooks/liam-stapley/model_experiment_outputs/final_top75_catboost_model.cbm`; the reproduction notebooks load it rather than retraining. The October pipeline and the November test evaluation (pull request #68) were rerun from a clean clone on 2026-11-30 with these steps, and both reproduced their recorded results.
 
-`ydata-profiling` is in `requirements-profiling.txt`, not `requirements.txt`, because it does not install on Python 3.14. It is only used for one September data profile.
-
 ## Team
 
 | Member | GitHub | Main areas (issue numbers) |

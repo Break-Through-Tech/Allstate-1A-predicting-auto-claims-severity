@@ -1,5 +1,0 @@
-# Optional. Only for the September ydata-profiling report in
-# notebooks/ragib-nehal/sep-notebooks/ragib_nehal_task_1.ipynb.
-# ydata-profiling does not install on Python 3.14; use a separate
-# Python 3.12 environment for this notebook.
-ydata-profiling
