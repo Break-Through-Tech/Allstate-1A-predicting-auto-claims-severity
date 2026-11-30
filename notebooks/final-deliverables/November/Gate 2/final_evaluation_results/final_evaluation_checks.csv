@@ -1,0 +1,54 @@
+check,expected,observed,passed,required
+sha256_modeling_data,74037cb248a1064e4d578692a4f4e5d8492ed1b2033daf643496e1b68b14ae03,74037cb248a1064e4d578692a4f4e5d8492ed1b2033daf643496e1b68b14ae03,True,True
+sha256_split_manifest,de10b0e17ad56174a7b126352a0a41b3b3d477bbddd65f37b87a6235f582a64b,de10b0e17ad56174a7b126352a0a41b3b3d477bbddd65f37b87a6235f582a64b,True,True
+sha256_saved_model,f2e364cf596c5fb6b36a7508b439a3f14a11e42b8a3faa3249543f70bfc8a27c,f2e364cf596c5fb6b36a7508b439a3f14a11e42b8a3faa3249543f70bfc8a27c,True,True
+sha256_selected_features,b960c7574527e4f0bc7785353006f99c8d973be320efbe248ec9a5c55e99c2c0,b960c7574527e4f0bc7785353006f99c8d973be320efbe248ec9a5c55e99c2c0,True,True
+sha256_reference_inference_pipeline,eb48bd1ec10ad01f464c5487fa1b27ebc1e01f707ad98c2e3dcc2a79e0b122bb,eb48bd1ec10ad01f464c5487fa1b27ebc1e01f707ad98c2e3dcc2a79e0b122bb,True,True
+sha256_baseline_notebook,c28e98b34d445bef9780254ca74067f829b517b58700106069acca6e18771cba,c28e98b34d445bef9780254ca74067f829b517b58700106069acca6e18771cba,True,True
+sha256_tail_thresholds,043462ad0f3c5ac28d2467ec259c1c4e2aa340f6b2be385c04f36ee2f7df08d9,043462ad0f3c5ac28d2467ec259c1c4e2aa340f6b2be385c04f36ee2f7df08d9,True,True
+source_ids_unique,True,True,True,True
+manifest_ids_unique,True,True,True,True
+source_manifest_ids_align_one_to_one,True,True,True,True
+partition_count_train,131822,131822,True,True
+partition_count_validation,28248,28248,True,True
+partition_count_test,28248,28248,True,True
+partition_id_overlap,0,0,True,True
+selected_feature_count,75,75,True,True
+selected_features_unique,75,75,True,True
+selected_categorical_feature_count,61,61,True,True
+missing_selected_features,0,0,True,True
+model_loss_function,MAE,MAE,True,True
+model_depth,8,8,True,True
+model_learning_rate,0.08,0.07999999821,True,True
+model_iterations,500,500,True,True
+model_random_seed,42,42,True,True
+model_feature_order_matches_list,True,True,True,True
+frozen_mean_constant,3038.8402548133095,3038.8402548133095,True,True
+frozen_median_constant,2115.39,2115.39,True,True
+recomputed_training_mean_matches_frozen,3038.8402548133095,3038.840254813309,True,True
+recomputed_training_median_matches_frozen,2115.39,2115.39,True,True
+frozen_p90_threshold,6401.738,6401.738,True,True
+frozen_p99_threshold,14024.143299999967,14024.143299999967,True,True
+recomputed_p90_matches_frozen,6401.738,6401.738,True,True
+recomputed_p99_matches_frozen,14024.143299999967,14024.143299999967,True,True
+test_rows,28248,28248,True,True
+prediction_count,28248,28248,True,True
+unique_test_ids,28248,28248,True,True
+one_prediction_per_manifest_test_id,True,True,True,True
+predictions_for_train_or_validation_ids,0,0,True,True
+prediction_order_matches_test_order,True,True,True,True
+all_finite_catboost_prediction,True,True,True,True
+all_finite_loss,True,True,True,True
+all_finite_catboost_absolute_error,True,True,True,True
+every_claim_assigned_one_segment,0,0,True,True
+mae_is_mean_of_row_absolute_errors,1141.5719985709347,1141.5719985709347,True,True
+catboost_mae_matches_first_execution_ffdcb78,1141.5719985709347,1141.5719985709347,True,True
+mean_constant_mae_matches_first_execution_ffdcb78,1963.4473134991124,1963.4473134991129,True,True
+median_constant_mae_matches_first_execution_ffdcb78,1806.3452361229115,1806.3452361229115,True,True
+"negative_prediction_count (recorded, not a failure)",recorded,0,True,False
+"minimum_prediction (recorded, not a failure)",recorded,235.0726708524801,True,False
+october_flag_more_than_2pct_from_validation (recorded),recorded,False,True,False
+october_flag_outside_cv_mean_2sd (recorded),recorded,False,True,False
+segment_support_sums_to_test_rows,28248,28248,True,True
+saved_prediction_order_matches,True,True,True,True
+saved_prediction_values_match,True,True,True,True

@@ -1,0 +1,119 @@
+{
+  "evaluation_type": "frozen protected-test evaluation (November Gate 2)",
+  "plan": "notebooks/final-deliverables/November/Gate 1/frozen_final_evaluation_plan.md",
+  "notebook": "notebooks/final-deliverables/November/Gate 2/final_evaluation.ipynb",
+  "previous_execution_commit": "ffdcb78",
+  "run_identity": {
+    "git_commit": "2eb51fc9adbf8aaeea218689fe8a8d64f423c845",
+    "git_branch": "jonathan",
+    "working_tree_status": [],
+    "run_utc": "2026-11-30T08:15:49Z",
+    "working_tree_dirty": false
+  },
+  "library_versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "catboost": "1.2.10",
+    "scikit-learn": "1.6.1"
+  },
+  "modeling_data_version": "OCT-MD-001",
+  "split_version": "OCT-SPLIT-001",
+  "frozen_inputs": {
+    "modeling_data": {
+      "path": "data/allstate_claims_data.csv",
+      "sha256": "74037cb248a1064e4d578692a4f4e5d8492ed1b2033daf643496e1b68b14ae03"
+    },
+    "split_manifest": {
+      "path": "notebooks/final-deliverables/October/Gate 1/partition_manifest.csv",
+      "sha256": "de10b0e17ad56174a7b126352a0a41b3b3d477bbddd65f37b87a6235f582a64b"
+    },
+    "saved_model": {
+      "path": "notebooks/liam-stapley/model_experiment_outputs/final_top75_catboost_model.cbm",
+      "sha256": "f2e364cf596c5fb6b36a7508b439a3f14a11e42b8a3faa3249543f70bfc8a27c"
+    },
+    "selected_features": {
+      "path": "notebooks/liam-stapley/model_experiment_outputs/final_catboost_features.csv",
+      "sha256": "b960c7574527e4f0bc7785353006f99c8d973be320efbe248ec9a5c55e99c2c0"
+    },
+    "reference_inference_pipeline": {
+      "path": "notebooks/final-deliverables/October/Gate 3/final_model_pipeline.ipynb",
+      "sha256": "eb48bd1ec10ad01f464c5487fa1b27ebc1e01f707ad98c2e3dcc2a79e0b122bb"
+    },
+    "baseline_notebook": {
+      "path": "notebooks/final-deliverables/October/Gate 2/constant_baselines.ipynb",
+      "sha256": "c28e98b34d445bef9780254ca74067f829b517b58700106069acca6e18771cba"
+    },
+    "tail_thresholds": {
+      "path": "notebooks/final-deliverables/October/Gate 1/high_loss_support.csv",
+      "sha256": "043462ad0f3c5ac28d2467ec259c1c4e2aa340f6b2be385c04f36ee2f7df08d9"
+    }
+  },
+  "baseline_results_path": "notebooks/final-deliverables/October/Gate 2/baseline_results.csv",
+  "frozen_constants": {
+    "training_mean": 3038.8402548133095,
+    "training_median": 2115.39
+  },
+  "frozen_thresholds": {
+    "train_p90": 6401.738,
+    "train_p99": 14024.143299999967
+  },
+  "model_configuration": {
+    "loss_function": "MAE",
+    "depth": 8,
+    "learning_rate": 0.07999999821,
+    "iterations": 500,
+    "random_seed": 42
+  },
+  "partition_counts": {
+    "train": 131822,
+    "test": 28248,
+    "validation": 28248
+  },
+  "test_claims": 28248,
+  "feature_count": 75,
+  "categorical_feature_count": 61,
+  "metrics": {
+    "catboost_test_mae": 1141.5719985709347,
+    "training_mean_constant_test_mae": 1963.4473134991129,
+    "training_median_constant_test_mae": 1806.3452361229115,
+    "catboost_percent_improvement_vs_mean": 41.85879138582495,
+    "catboost_percent_improvement_vs_median": 36.802114250254135
+  },
+  "october_comparison": {
+    "test_mae": 1141.5719985709347,
+    "cv_mean_mae": 1153.5829266911792,
+    "cv_sd_mae": 7.189688568401656,
+    "validation_mae": 1136.341877632517,
+    "difference_vs_cv_mean": -12.010928120244444,
+    "percent_difference_vs_cv_mean": -1.0411846294132818,
+    "difference_vs_validation": 5.230120938417713,
+    "percent_difference_vs_validation": 0.4602594554830873,
+    "cv_two_sd_interval": [
+      1139.203549554376,
+      1167.9623038279824
+    ],
+    "flag_more_than_2pct_from_validation": false,
+    "flag_outside_cv_mean_2sd": false
+  },
+  "negative_predictions": {
+    "count": 0,
+    "minimum_prediction": 235.0726708524801
+  },
+  "required_checks_passed": 49,
+  "test_partition_used_for": [
+    "final scoring",
+    "final diagnostics"
+  ],
+  "test_partition_used_for_fitting_or_tuning": false,
+  "post_test_model_change_allowed": false,
+  "output_dir": "notebooks/final-deliverables/November/Gate 2/final_evaluation_results",
+  "output_sha256": {
+    "final_test_predictions.csv": "5174a623c6672d9fb3108390427cef084306d2883ab2d93dc7bc65889bcf28eb",
+    "final_evaluation_summary.csv": "7a88c83d9eadd6dbc8e97191194d51fff640ab3a1fce5eb8b4ad95c23ab64b23",
+    "final_tail_diagnostics.csv": "bbc9628cec72deb8e2532dcd28df258eb9ceec256eebad1f0c4699807ea3e912",
+    "largest_absolute_errors.csv": "3ade6fe334dcfd1298648634aa23702a47ab0ed5744988c42cbe778872d1fbf0",
+    "final_evaluation_checks.csv": "49889f8ad4557ecaaf82d1ffbe904c698ded1505890ef7516acc18554f163ae0",
+    "final_evaluation_summary.md": "c648a6a530c43f636e5e8cf58e93df2aea3efb61a29ef78efcc3ae08d8fcdf63"
+  }
+}
