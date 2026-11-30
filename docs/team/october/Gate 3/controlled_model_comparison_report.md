@@ -54,12 +54,12 @@ The protected test partition remains outside the model-selection process and has
 
 | Artifact | Location | Purpose |
 |---|---|---|
-| Original controlled comparison notebook | `notebooks/final-deliverables/October/Gste 3/controlled_model_comparison/task_45_controlled_model_comparison.ipynb` | Executes the original Ridge/HGB comparison, cross-validation, validation comparison, diagnostics, and iteration. |
-| Original model comparison | `notebooks/final-deliverables/October/Gste 3/controlled_model_comparison/model_comparison_results/model_comparison.csv` | Records the original baselines, Ridge, and HistGradientBoosting results. |
-| Original experiment register | `notebooks/final-deliverables/October/Gste 3/controlled_model_comparison/model_comparison_results/experiment_register.csv` | Preserves hypotheses, settings, negative results, interpretations, and next decisions from the original controlled comparison. |
-| Original tuning-grid results | `notebooks/final-deliverables/October/Gste 3/controlled_model_comparison/model_comparison_results/tuning_grid_results.csv` | Records Ridge and HistGradientBoosting training-fold searches. |
-| Original tail diagnostics | `notebooks/final-deliverables/October/Gste 3/controlled_model_comparison/model_comparison_results/tail_error_diagnostics.csv` | Reports original validation MAE by claim-loss segment. |
-| Original validation predictions | `notebooks/final-deliverables/October/Gste 3/controlled_model_comparison/model_comparison_results/validation_predictions.csv` | Provides row-level predictions for independent verification of the original comparison. |
+| Original controlled comparison notebook | `notebooks/final-deliverables/October/Gate 3/controlled_model_comparison/task_45_controlled_model_comparison.ipynb` | Executes the original Ridge/HGB comparison, cross-validation, validation comparison, diagnostics, and iteration. |
+| Original model comparison | `notebooks/final-deliverables/October/Gate 3/controlled_model_comparison/model_comparison_results/model_comparison.csv` | Records the original baselines, Ridge, and HistGradientBoosting results. |
+| Original experiment register | `notebooks/final-deliverables/October/Gate 3/controlled_model_comparison/model_comparison_results/experiment_register.csv` | Preserves hypotheses, settings, negative results, interpretations, and next decisions from the original controlled comparison. |
+| Original tuning-grid results | `notebooks/final-deliverables/October/Gate 3/controlled_model_comparison/model_comparison_results/tuning_grid_results.csv` | Records Ridge and HistGradientBoosting training-fold searches. |
+| Original tail diagnostics | `notebooks/final-deliverables/October/Gate 3/controlled_model_comparison/model_comparison_results/tail_error_diagnostics.csv` | Reports original validation MAE by claim-loss segment. |
+| Original validation predictions | `notebooks/final-deliverables/October/Gate 3/controlled_model_comparison/model_comparison_results/validation_predictions.csv` | Provides row-level predictions for independent verification of the original comparison. |
 | Liam model experiments | `notebooks/liam-stapley/liam_model_experiments.ipynb` | Evaluates CatBoost, XGBoost, feature importance, feature selection, and final CatBoost iteration. |
 | Full-feature comparison | `notebooks/liam-stapley/model_experiment_outputs/full_feature_model_comparison.csv` | Records the initial full-feature CatBoost and XGBoost comparison. |
 | Aggregate feature ranking | `notebooks/liam-stapley/model_experiment_outputs/aggregate_feature_ranking.csv` | Combines model importance, permutation importance, and SHAP rankings. |

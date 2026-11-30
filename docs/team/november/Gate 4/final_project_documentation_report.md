@@ -32,6 +32,9 @@ Issue #61 does not cover building the final-deliverables index or the artifact b
 - PR #67 (Gate 1) adds `docs/team/november/Gate 1/october_handoff_and_november_plan_report.md`. It already follows the layout, so no change is needed.
 - PR #66 adds `docs/team/november-execution/Gate 3/presentation_content.md`. Move it to `docs/team/november/Gate 3/presentation_content.md` and remove the empty `november-execution` folder. Do this on the PR #66 branch before it merges, or in a follow-up commit afterwards.
 - After PR #68 merges, update `docs/team/november/Gate 2/final_evaluation_report.md` so it references the merged commit instead of branch `jonathan`.
+- After PR #66 merges:
+  - mark experiment E01 (Ridge) as run in `October/Gate 1/experiment_register.csv`;
+  - record Ragib Nehal's 2026-11-16 approval on Issue #48 in the team-review table of `november_handoff.md`.
 
 ### 3. Issue-report status audit (done on this branch)
 
@@ -55,12 +58,13 @@ Every September and October issue except #47 and #48 is closed, but 13 reports s
 
 `controllled_model_comparison_report.md` was renamed to `controlled_model_comparison_report.md`. No other file linked to it.
 
-### 4. Handoffs and decision records
+### 4. Handoffs and decision records (done on this branch, except the #47/#48 decision)
 
-- `notebooks/final-deliverables/September/Gate 4/october_modeling_handoff.md` and `notebooks/final-deliverables/October/Gate 4/november_handoff.md`: confirm that each carried-forward item is completed, explicitly deferred, or still open, and link the issue or report that settled it.
-- `october_decision_record.md`: step 3 recorded where each OCT item was handled; add the outcome of OCT-001 to OCT-007 from the October Gate 3 reports and the experiment register.
-- September Gate 4 and October Gate 4 have no reports in `docs/team/`; their records are in `notebooks/final-deliverables/<Month>/Gate 4/`. Add short `docs/team/september/Gate 4/` and `docs/team/october/Gate 4/` reports that link to those records.
-- October Gate 4 (Issues #47 and #48) is still open. Confirm with the team whether the two issues can close, and record the decision.
+- New reports [`docs/team/september/Gate 4/completion_and_handoff_report.md`](../../september/Gate%204/completion_and_handoff_report.md) (Issues #13, #22) and [`docs/team/october/Gate 4/completion_and_handoff_report.md`](../../october/Gate%204/completion_and_handoff_report.md) (Issues #47, #48). Each links the Gate 4 records, lists the recorded approvals, and gives the status and evidence of every item the handoff carried forward.
+- `october_decision_record.md` now has an Outcomes table for OCT-001 to OCT-009.
+- The two handoff files themselves were not edited. PR #66 changes the team-review table in `november_handoff.md` and the E02 row of the experiment register, so editing them here would conflict.
+- `controlled_model_comparison_report.md` listed six artifacts under `October/Gste 3/`, the folder's name before commit `ddc116d` renamed it. The paths now read `October/Gate 3/`.
+- Still open: Issues #47 and #48 lack approvals from Liam Stapley, Mia Chavez, and Junaid Pathan, and #47 also lacks approval comments from Ragib Nehal and Jonathan Deng. The team has to decide whether to collect them or close with the gap recorded.
 
 ### 5. Outdated conclusions
 
@@ -89,6 +93,8 @@ Every September and October issue except #47 and #48 is closed, but 13 reports s
   - `notebooks/final-deliverables/October/Gate 3/final_model_pipeline.ipynb`
   - `notebooks/final-deliverables/November/Gate 2/final_evaluation.ipynb`
 - Record the environment and results here, and update `notebooks/final-deliverables/October/Gate 4/reproducing_results.md`. Add a November equivalent if Issue #62 needs one.
+- In `reproducing_results.md`, apply Ella Zou's three suggestions from Issue #47.
+- `notebooks/ragib-nehal/oct-notebooks/feature-experiments-review/analysis/error_analysis.ipynb` (Issue #46) reads its inputs from `October/Gste 3/`, which no longer exists, so it cannot rerun as committed. Fix the path, or record that it is pinned to its original commit.
 
 ### 8. Final check
 
@@ -109,6 +115,8 @@ Every September and October issue except #47 and #48 is closed, but 13 reports s
 | Issue #62 report | `docs/team/november/Gate 4/canonical_final_deliverables_report.md` | Canonical final deliverables (outline). |
 | Issue #63 report | `docs/team/november/Gate 4/artifact_bundle_organization_report.md` | Artifact bundle organization (outline). |
 | Issue #64 report | `docs/team/november/Gate 4/repository_cleanup_and_final_review_report.md` | Repository cleanup and final review (outline). |
+| September Gate 4 report | `docs/team/september/Gate 4/completion_and_handoff_report.md` | Approvals and deferred-item outcomes for Issues #13 and #22. |
+| October Gate 4 report | `docs/team/october/Gate 4/completion_and_handoff_report.md` | Approvals and carried-forward items for Issues #47 and #48. |
 | Project README | `README.md` | Planned (step 6). |
 
 ## Method
@@ -123,10 +131,13 @@ A status is changed only when approval evidence is found and linked.
 ## Results
 
 - Step 3: 13 September and October reports were audited. Five now show a recorded approval, one decision record and one split decision were corrected, and six record which approval is missing (see the step 3 table).
+- Step 4: every item that the September and October handoffs carried forward is now marked done, in progress, deferred, or open, with its evidence. All nine OCT recommendations have a recorded outcome. Two of them were only partly carried out: OCT-001 implemented one rare-level rule without comparing alternatives, and OCT-004 tested regularization but not correlated-pair reduction. OCT-009 stays deferred.
 
 ## Anomalies and limitations
 
-- Several September and October gates closed without the full-team approvals their issues required (#7, #8, #14, #40, #42, #46). The audit records this; it does not add approvals after the fact.
+- Several September and October gates closed without the full-team approvals their issues required (#7, #8, #13, #14, #22, #40, #42, #46). The audit records this; it does not add approvals after the fact.
+- Issues #47 and #48 are open without six approvals each (see the October Gate 4 report).
+- The Issue #46 error-analysis notebook cannot rerun as committed because its input path uses the old `Gste 3` folder name (step 7).
 
 - The November Gate 2 and Gate 3 reports depend on PRs #66, #67, and #68, which have not merged. Their paths and commits will change when they merge.
 - `ydata-profiling` blocks `pip install -r requirements.txt` on Python 3.14.
@@ -148,4 +159,4 @@ A status is changed only when approval evidence is found and linked.
 
 ## Completion
 
-Not complete. Steps 1 and 3 are done; steps 2 and 4–8 remain.
+Not complete. Steps 1, 3, and 4 are done, except the team decision on Issues #47 and #48. Steps 2 and 5–8 remain.
