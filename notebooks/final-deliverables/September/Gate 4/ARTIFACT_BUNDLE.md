@@ -34,5 +34,6 @@ Owner, reviewer, and status values come from [`completion_and_handoff_report.md`
 
 ## Notes
 
+- Liam Stapley owns `october_modeling_handoff.md` and is one of its two recorded approvers. The only approval from outside the owners is Ragib Nehal's.
 - The records above were left as they stood when the issues closed. The Gate 4 report records the missing approvals as gaps instead of editing the records.
 - The September issue reports in [`docs/team/september/`](../../../../docs/team/september/) each include a status audit from Issue #61 (2026-11-30).

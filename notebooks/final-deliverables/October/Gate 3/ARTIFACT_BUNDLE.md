@@ -34,7 +34,7 @@ Owner, reviewer, and status values come from the issue reports in [`docs/team/oc
 
 | Artifact | Purpose | Owner | Reviewer | Status | Commit / version | Review / decision record |
 |---|---|---|---|---|---|---|
-| [`feature-experiments-review/`](../../../ragib-nehal/oct-notebooks/feature-experiments-review/) | E02 reproduction, O1 near-constant field experiment, feature decisions, error diagnostics, largest errors, receipt, manifest, and verifier. | Ragib Nehal | Liam Stapley (approved PR #56, 2026-11-08) | Complete (issue closed 2026-11-08) | Run `OCT-RN-FEATURE-REVIEW-001`; code `b22c13b`; merged `48e3ed8` | [`feature_experiments_report.md`](../../../../docs/team/october/Gate%203/feature_experiments_report.md) |
+| [`feature-experiments-review/`](../../../ragib-nehal/oct-notebooks/feature-experiments-review/) | E02 reproduction, O1 near-constant field experiment, feature decisions, error diagnostics, largest errors, receipt, manifest, and verifier. | Ragib Nehal | Liam Stapley (approved PR #56, 2026-11-08) | Complete (issue closed 2026-11-08) | Run `OCT-RN-FEATURE-REVIEW-001`; code `b22c13b`; merged `48e3ed8`; last changed `a4f4d1b` (path fix in `analysis/error_analysis.ipynb`, after review) | [`feature_experiments_report.md`](../../../../docs/team/october/Gate%203/feature_experiments_report.md) |
 
 ## Notes
 

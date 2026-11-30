@@ -39,4 +39,5 @@ Owner, reviewer, and status values come from the issue reports in [`docs/team/se
 ## Notes
 
 - Several reports leave "Artifact commit: Pending". The registers identify the reviewed versions by SHA-256 instead; see each report's status audit.
+- Liam Stapley coordinated `findings_and_review.ipynb` (Issue #11) and is also its recorded reviewer, so its review was not independent of the owners.
 - The Issue #11 report is superseded for current findings. Use the Issue #21 report and the v2.0.0 register.

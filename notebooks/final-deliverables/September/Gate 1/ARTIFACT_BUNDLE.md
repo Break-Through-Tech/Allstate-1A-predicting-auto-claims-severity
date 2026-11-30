@@ -29,7 +29,7 @@ Owner, reviewer, and status values come from the issue reports in [`docs/team/se
 |---|---|---|---|---|---|---|
 | [`profile.csv`](profile.csv) | Field-level profile of all 132 source fields. | Gate 1 team (PR #24, Mia Chavez) | Liam Stapley (approved PR #24) | Complete; reproduced in run `G3-20260929T042604Z-5ece32b7` | `441e78d` | [`reproducibility_checks.csv`](../Gate%203/reproducibility-and-october-readiness/reproducibility_checks.csv) |
 | [`validation_results.csv`](validation_results.csv) | Pass/fail results of the schema and integrity checks. | Gate 1 team (PR #24, Mia Chavez) | Liam Stapley (approved PR #24) | Complete; reproduced in run `G3-20260929T042604Z-5ece32b7` | `441e78d` | [`reproducibility_checks.csv`](../Gate%203/reproducibility-and-october-readiness/reproducibility_checks.csv) |
-| [`anomaly_register.csv`](anomaly_register.csv) | First anomaly register, written at Gate 1. | Gate 1 team (PR #24, Mia Chavez) | Liam Stapley (approved PR #24) | Complete; reproduced; superseded for current use (see notes) | `441e78d` | [`reproducibility_checks.csv`](../Gate%203/reproducibility-and-october-readiness/reproducibility_checks.csv) |
+| [`anomaly_register.csv`](anomaly_register.csv) | First anomaly register, written at Gate 1. | Gate 1 team (PR #24, Mia Chavez) | Liam Stapley (approved PR #24) | Complete; reproduced; superseded for current use (see notes) | `db94e2e` | [`reproducibility_checks.csv`](../Gate%203/reproducibility-and-october-readiness/reproducibility_checks.csv) |
 
 ## Notes
 
