@@ -133,16 +133,26 @@ Every September and October issue except #47 and #48 is closed, but 13 reports s
 - The final-deliverables README stands in for the index until Issue #62 builds it. Once #62 does, link the index from `README.md`.
 - No license is stated. The template asks for one with the Challenge Advisor's approval, and no choice is recorded.
 
-### 7. Reproduction instructions
+### 7. Reproduction instructions (done on this branch)
 
-- `requirements.txt` includes `ydata-profiling`, which does not install on Python 3.14. Either pin a supported Python version (for example 3.12) in the setup instructions, or move `ydata-profiling` to an optional requirements file for the September EDA profile only.
-- `AGENTS.md` still says `requirements.txt` is empty and that there is no test directory (`tests/` has five test files). Update both.
-- In a fresh virtual environment from a clean clone, follow the documented steps and rerun:
-  - `notebooks/final-deliverables/October/Gate 3/final_model_pipeline.ipynb`
-  - `notebooks/final-deliverables/November/Gate 2/final_evaluation.ipynb`
-- Record the environment and results here, and update `notebooks/final-deliverables/October/Gate 4/reproducing_results.md`. Add a November equivalent if Issue #62 needs one.
-- In `reproducing_results.md`, apply Ella Zou's three suggestions from Issue #47.
-- `notebooks/ragib-nehal/oct-notebooks/feature-experiments-review/analysis/error_analysis.ipynb` (Issue #46) reads its inputs from `October/Gste 3/`, which no longer exists, so it cannot rerun as committed. Fix the path, or record that it is pinned to its original commit.
+- `ydata-profiling` moved from `requirements.txt` to a new optional `requirements-profiling.txt`. It does not install on Python 3.14, and only `notebooks/ragib-nehal/sep-notebooks/ragib_nehal_task_1.ipynb` uses it. A dry-run install on Python 3.12 resolved.
+- The README and `AGENTS.md` setup now name Python 3.14. On Python 3.15 the install fails because scikit-learn 1.6.1 has no 3.15 wheel.
+- `AGENTS.md` no longer says that `requirements.txt` is empty or that there is no test directory. It now gives the test command and the `final-deliverables` layout, and drops the reference to `notebooks/EDA-Design.md`, which does not exist.
+- `reproducing_results.md` has Ella Zou's three suggestions from Issue #47: "does not use" instead of "does not access", the baseline notebook path, and the expected validation MAE of 1,136.34. It also has the setup commands and a record of this rerun.
+- The #46 error-analysis notebook now reads from `October/Gate 3/` instead of `October/Gste 3/`. Its committed outputs were left as reviewed.
+- `tests/test_issue_21_artifacts.py` pointed to `ragib_nehal_task_13.ipynb` at its pre-move path, which caused one failure and one error. Two September reports had the same stale path, one as a broken link. All three now use `sep-notebooks/`. The #21 run manifest, the #46 record, and the notebook's own path constant were not changed: the first two are audit records, and changing the notebook would change the hash approved in the manifest.
+
+**Clean-clone rerun (2026-11-30).** A fresh clone from GitHub was used, with a new Python 3.14.7 environment installed from the updated `requirements.txt` (numpy 2.5.5, pandas 3.1.1, scikit-learn 1.6.1, catboost 1.2.10). Each notebook ran from a fresh kernel, executed by `nbclient`:
+
+| Notebook | Commit | Result |
+|---|---|---|
+| `October/Gate 2/constant_baselines.ipynb` | `main` `4c50ff4` | Validation MAE 1,962.92 and 1,805.09. Outputs match within 5e-13; only the last digit differs. |
+| `October/Gate 3/final_model_pipeline.ipynb` | `main` `4c50ff4` | Validation MAE 1,136.34. Predictions byte-identical; only the receipt's environment versions changed. |
+| `November/Gate 2/final_evaluation.ipynb` | PR #68 `6504eed` | Test MAE 1,141.57; all 53 checks passed. All outputs byte-identical; only the receipt's commit, run time, and versions changed. |
+| #46 `error_analysis.ipynb` (path fixed) | `main` `4c50ff4` | CV and validation MAE identical. Predictions and diagnostics within 1.8e-12; fit times differ. |
+| `python -m unittest discover -s tests` | `main` `4c50ff4` | 78 tests. 1 failure and 1 error before the #21 path fix; all pass after it. |
+
+On this machine, a user-level `python3` Jupyter kernel shadowed the venv's kernel and could not import numpy. The README now tells readers to use the `.venv` kernel. No November reproduction guide was added; Issue #62 can decide whether it needs one after PR #68 merges.
 
 ### 8. Final check
 
@@ -166,6 +176,7 @@ Every September and October issue except #47 and #48 is closed, but 13 reports s
 | September Gate 4 report | `docs/team/september/Gate 4/completion_and_handoff_report.md` | Approvals and deferred-item outcomes for Issues #13 and #22. |
 | October Gate 4 report | `docs/team/october/Gate 4/completion_and_handoff_report.md` | Approvals and carried-forward items for Issues #47 and #48. |
 | Project README | `README.md` | Problem, results, data, method, limitations, setup, and team. |
+| Optional requirements | `requirements-profiling.txt` | `ydata-profiling` for the September profile, outside the Python 3.14 environment. |
 | Folder READMEs | `notebooks/final-deliverables/README.md`, `docs/team/README.md`, `docs/coach/README.md` | What each folder holds and where to start. |
 
 ## Method
@@ -183,22 +194,22 @@ A status is changed only when approval evidence is found and linked.
 - Step 4: every item that the September and October handoffs carried forward is now marked done, in progress, deferred, or open, with its evidence. All nine OCT recommendations have a recorded outcome. Two of them were only partly carried out: OCT-001 implemented one rare-level rule without comparing alternatives, and OCT-004 tested regularization but not correlated-pair reduction. OCT-009 stays deferred.
 - Step 5: five October reports note the test result. It confirms their conclusions, and none were overturned. The test figures agree across PR #66, PR #68, and the November and October reports.
 - Step 6: the project README now describes the final project instead of the template, and three folder READMEs explain the layout.
+- Step 7: the baselines, the October pipeline, the November evaluation, and the #46 error analysis all reproduced from a clean clone in Python 3.14. The requirements now install on 3.14, and all 78 tests pass.
 
 ## Anomalies and limitations
 
 - Several September and October gates closed without the full-team approvals their issues required (#7, #8, #13, #14, #22, #40, #42, #46). The audit records this; it does not add approvals after the fact.
 - Issues #47 and #48 are open without six approvals each (see the October Gate 4 report).
-- The Issue #46 error-analysis notebook cannot rerun as committed because its input path uses the old `Gste 3` folder name (step 7).
-
+- The rerun used newer numpy and pandas than the recorded runs, because `requirements.txt` pins only scikit-learn and catboost. Results matched, but a later release could differ.
 - The November Gate 2 and Gate 3 reports depend on PRs #66, #67, and #68, which have not merged. Their paths and commits will change when they merge.
-- `ydata-profiling` blocks `pip install -r requirements.txt` on Python 3.14.
+- `ydata-profiling` needs a separate Python 3.12 environment (`requirements-profiling.txt`).
 
 ## Verification
 
 - [ ] Every September, October, and November report has an accurate status, reviewer, and commit, or a recorded reason.
 - [ ] Handoff items are completed, deferred, or recorded as open.
 - [ ] The README files describe the final workflow.
-- [ ] Reproduction instructions were followed from a clean clone.
+- [x] Reproduction instructions were followed from a clean clone.
 - [ ] The link check passes.
 - [ ] Independent review completed.
 
@@ -210,4 +221,4 @@ A status is changed only when approval evidence is found and linked.
 
 ## Completion
 
-Not complete. Steps 1 and 3–6 are done, except the team decision on Issues #47 and #48 and the wording that waits on Gate 2 approval. Steps 2, 7, and 8 remain.
+Not complete. Steps 1 and 3–7 are done, except the team decision on Issues #47 and #48 and the wording that waits on Gate 2 approval. Steps 2 and 8 remain.

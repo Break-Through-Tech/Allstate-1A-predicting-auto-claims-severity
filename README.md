@@ -80,19 +80,23 @@ Boosted trees beat the linear models by a wide margin. The 75 predictors were th
 
 ## Setup
 
-The final runs used Python 3.14 with numpy 2.5.3, pandas 3.0, scikit-learn 1.6.1, and catboost 1.2.10.
+Use Python 3.14. The final runs used Python 3.14 with scikit-learn 1.6.1 and catboost 1.2.10, which `requirements.txt` pins. scikit-learn 1.6.1 has no Python 3.15 wheel, so `pip install` fails on 3.15.
 
 ```sh
 git clone https://github.com/Break-Through-Tech/Allstate-1A-predicting-auto-claims-severity.git
 cd Allstate-1A-predicting-auto-claims-severity
-python3 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip install jupyterlab
 python -m jupyter lab notebooks
 ```
 
-`ydata-profiling` in `requirements.txt` does not install on Python 3.14; it is only used for the September data profile. To reproduce the October results, follow [`reproducing_results.md`](notebooks/final-deliverables/October/Gate%204/reproducing_results.md). The final model file is `notebooks/liam-stapley/model_experiment_outputs/final_top75_catboost_model.cbm`; the reproduction notebooks load it rather than retraining.
+In Jupyter, use the kernel from `.venv`. If a notebook cannot import `numpy` or `catboost`, it is running in another environment.
+
+To reproduce the October validation result, follow [`reproducing_results.md`](notebooks/final-deliverables/October/Gate%204/reproducing_results.md). The final model file is `notebooks/liam-stapley/model_experiment_outputs/final_top75_catboost_model.cbm`; the reproduction notebooks load it rather than retraining. The October pipeline and the November test evaluation (pull request #68) were rerun from a clean clone on 2026-11-30 with these steps, and both reproduced their recorded results.
+
+`ydata-profiling` is in `requirements-profiling.txt`, not `requirements.txt`, because it does not install on Python 3.14. It is only used for one September data profile.
 
 ## Team
 

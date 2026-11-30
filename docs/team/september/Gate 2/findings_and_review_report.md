@@ -3,7 +3,7 @@
 > **Superseded for current findings:** The canonical register has been expanded
 > to version 2.0.0 by Issue #21. Use the Gate 3
 > [`findings_and_limitations_report.md`](../Gate%203/findings_and_limitations_report.md)
-> and `notebooks/ragib-nehal/ragib_nehal_task_13.ipynb` for the current synthesis
+> and `notebooks/ragib-nehal/sep-notebooks/ragib_nehal_task_13.ipynb` for the current synthesis
 > and recalculation workflow. Liam Stapley independently reviewed Issue #21 on
 > 2026-10-04.
 
