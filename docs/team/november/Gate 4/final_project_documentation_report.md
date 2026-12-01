@@ -4,7 +4,7 @@
 
 **Owner(s):** Ragib Nehal
 
-**Reviewer:** Pending
+**Reviewer:** Junaid Pathan (review pending)
 
 **Artifact version:** branch `ragib/issue-61`; final commit pending
 
@@ -162,10 +162,10 @@ On this machine, a user-level `python3` Jupyter kernel shadowed the venv's kerne
   - the October final model comparison notebook, which is in `Gate 3/controlled_model_comparison/`
   - the notebook-naming example in `AGENTS.md`
 
-  The remaining missing paths are expected. They are November files on the unmerged PRs #66, #67, and #68 (step 2), outputs planned by Issues #62 and #63, or records of paths that have since moved.
+  The remaining missing paths are expected. They are November files that were on PRs #66, #67, and #68 at the time of the check (step 2; all three merged on 2026-11-30), outputs planned by Issues #62 and #63, or records of paths that have since moved.
 - **Whitespace:** `git -c core.whitespace=cr-at-eol diff --check origin/main...HEAD` passes. Without `cr-at-eol`, it reports only the line endings of existing CRLF files.
 - **Other checks:** all 78 tests pass, and the branch diff contains no personal paths or credentials.
-- **Independent review:** pending. A teammate who is not the author needs to review this branch and record the result below.
+- **Independent review:** assigned to Junaid Pathan; pending. The result will be recorded below.
 
 ## Final artifacts
 
@@ -208,7 +208,7 @@ A status is changed only when approval evidence is found and linked.
 - Several September and October gates closed without the full-team approvals their issues required (#7, #8, #13, #14, #22, #40, #42, #46). The audit records this; it does not add approvals after the fact.
 - Issues #47 and #48 are open without six approvals each (see the October Gate 4 report).
 - The rerun used newer numpy and pandas than the recorded runs, because `requirements.txt` pins only scikit-learn and catboost. Results matched, but a later release could differ.
-- The November Gate 2 and Gate 3 reports depend on PRs #66, #67, and #68, which have not merged. Their paths and commits will change when they merge.
+- The November Gate 2 and Gate 3 reports depended on PRs #66, #67, and #68. All three merged on 2026-11-30, so the step 2 path and commit updates can now be made.
 
 ## Verification
 
@@ -219,7 +219,7 @@ A status is changed only when approval evidence is found and linked.
 - [x] The link check passes.
 - [ ] Independent review completed.
 
-**Reviewed by:** Pending
+**Reviewed by:** Pending (assigned to Junaid Pathan)
 
 **Review date:** Pending
 
@@ -227,4 +227,4 @@ A status is changed only when approval evidence is found and linked.
 
 ## Completion
 
-Not complete. Steps 1 and 3–8 are done, except the team decision on Issues #47 and #48, the wording that waits on Gate 2 approval, and the independent review. Step 2 waits for PRs #67, #68, and #66 to merge.
+Not complete. Steps 1 and 3–8 are done, except the team decision on Issues #47 and #48, the wording that waits on Gate 2 approval, and the independent review. Step 2 was waiting for PRs #67, #68, and #66; all three merged on 2026-11-30, so it can proceed.
