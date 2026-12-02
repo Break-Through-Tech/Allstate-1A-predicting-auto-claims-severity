@@ -105,7 +105,7 @@ To reproduce the October validation result, follow [`reproducing_results.md`](no
 | Ragib Nehal | [@ragib-nehal](https://github.com/ragib-nehal) | Continuous analysis and data quality (#17, #18, #19, #21), leakage-safe inputs (#44), feature experiments (#46), final evaluation plan (#57), documentation (#61) |
 | Mia Chavez | [@MiaChavez1](https://github.com/MiaChavez1) | Analysis contract and target method (#9, #10), continuous evidence (#12), preprocessing plan (#42), leakage-safe inputs (#44), feature experiments (#46) |
 | Junaid Pathan | [@junaid-pathan](https://github.com/junaid-pathan) | Target method and continuous evidence (#10, #12), data quality (#18), model comparison (#45), final evaluation (#58) |
-| Ella Zou | [@ezixuan27](https://github.com/ezixuan27) | Categorical method (#16), split design and frozen partition manifest (#41), baselines (#43), independent review and verification script for the final evaluation (#57, #58), slide content and final deck draft (#59), artifact bundles (#63) |
+| Ella Zou | [@ezixuan27](https://github.com/ezixuan27) | Categorical method (#16), split design and frozen partition manifest (#41), baselines (#43), independent review of final evaluation (#57, #58), slide content and final deck draft (#59), artifact bundles (#63) |
 
 All six members share the gate reviews, the presentation (#59, #60), and the final repository review (#64).
 
